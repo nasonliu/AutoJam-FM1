@@ -60,6 +60,8 @@ bool Jam::importMotif(const uint8_t in[8][4],unsigned count) {
 unsigned aj_export(uint8_t out[8][4]){return engine->exportMotif(out);}
 int aj_import(const uint8_t in[8][4],unsigned count){return engine->importMotif(in,count);}
 
+int aj_current_progression(void){return engine->status().progression;}
+int aj_progression_count(void){return jamProgressionCount;}
 int aj_current_style(void){return engine->status().style;}
 int aj_root(void){return jamKey(engine->status());}
 int aj_loop_input(void){return engine->status().loopInput;}

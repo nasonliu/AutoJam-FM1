@@ -82,6 +82,12 @@ int main(void){
     host_enc[panel.enc[EN_PRESET]]=-panel.dir[EN_PRESET];jam_poll();
     save_session();assert(stored==sizeof(struct track_session));memset(choices,0,sizeof choices);jam_boot();
     for(int s=0;s<14;s++)for(int t=0;t<4;t++)assert(choices[s][t]==1+s+t);
+    stage=VIEW_PHRASE;knobs.progression=0;
+    host_enc[panel.enc[EN_SELECT]]=-panel.dir[EN_SELECT];jam_poll();
+    assert(knobs.progression==5 && aj_current_progression()==5);
+    save_session();knobs.progression=0;jam_boot();assert(knobs.progression==5);
+    fm1_in.buttons=1u<<panel.btn[B_ARP];jam_poll();
+    assert(knobs.progression==0);fm1_in.buttons=0;jam_poll();
     struct band_session legacy={0};legacy.motif.magic=0x314d4a41;legacy.motif.controls=knobs;
     legacy.motif.controls.style=4;legacy.motif.controls.tone=9;legacy.rhythm_data=rhythm;legacy.rhythm_data.kit=3;
     write_slot(&legacy,sizeof legacy);memset(choices,0,sizeof choices);jam_boot();

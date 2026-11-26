@@ -20,6 +20,8 @@ void aj_step(int step,aj_beat *out);
 const char *aj_style(int style);
 void aj_names(char *chord,char *next,char *scale);
 int aj_current_style(void);
+int aj_current_progression(void);
+int aj_progression_count(void);
 int aj_root(void);
 void aj_progression(char *name);
 int aj_loop_input(void);

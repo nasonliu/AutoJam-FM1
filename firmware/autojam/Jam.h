@@ -6,7 +6,7 @@
 namespace groove {
 enum JamStyle : uint8_t { LoFi, JazzSwing, Ambient, Bluegrass, BossaNova, ChipTune, Synthwave, RnB, Rock, Pop, ChinesePent, Miyako, Americana, Blues, jamStyleCount };
 constexpr int jamDirectionCount = 8;
-constexpr int jamProgressionCount = 2;
+constexpr int jamProgressionCount = 6;
 constexpr int autoJamInstrument = 127, autoJamKey = 12;
 enum JamScale : uint8_t {
   ScaleStyle, ScaleMajor, ScaleNaturalMinor, ScaleHarmonicMinor, ScaleMajorPent,
@@ -101,6 +101,7 @@ class Jam {
   uint8_t statementBarsLeft_=0;
   void articulateLoopStyle(bool closing);
   uint16_t loopAnswerBar_=0;
+  uint8_t arrangementBar_=0, grooveSection_=0;
   uint8_t phraseAge_=0, phraseSpan_=3;
   int loopEnding_=67, loopRegister_=0;
   uint8_t previousLine_[16]{}, previousLineSize_=0;

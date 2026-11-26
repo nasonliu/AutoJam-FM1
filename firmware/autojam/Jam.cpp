@@ -41,33 +41,89 @@ constexpr uint8_t palettes[jamStyleCount][jamDirectionCount] = {
 struct Progression { const char* name; uint8_t length, barsPerChord, chords[12]; };
 constexpr Progression progressions[jamStyleCount][jamProgressionCount] = {
   {{"Am7 Fmaj7 Cmaj7 G7", 4, 1, {AMin7, FMaj7, CMaj7, GDom7}},
-   {"C G Am F", 4, 1, {CMaj, GMaj, AMin, FMaj}}},
+   {"C G Am F", 4, 1, {CMaj, GMaj, AMin, FMaj}},
+   {nullptr, 4, 1, {FMaj7, EMin7, DMin7, GDom7}},
+   {nullptr, 4, 1, {AMinAdd9, EMin7, FMaj7, GDom7}},
+   {nullptr, 4, 1, {DMin7, EMin7, AMin7, AMin7}},
+   {nullptr, 6, 1, {CMaj7, EMin7, FMaj7, DMin7, GDom7, CMaj7}}},
   {{"Dm7 G7 Cmaj7", 4, 1, {DMin7, GDom7, CMaj7, CMaj7}},
-   {"Cmaj7 Am7 Dm7 G7", 4, 1, {CMaj7, AMin7, DMin7, GDom7}}},
+   {"Cmaj7 Am7 Dm7 G7", 4, 1, {CMaj7, AMin7, DMin7, GDom7}},
+   {nullptr, 8, 1, {CMaj7, EDom7, AMin7, DDom7, DMin7, GDom7, CMaj7, GDom7}},
+   {nullptr, 4, 1, {DMin7, GDom7, EMin7, ADom7}},
+   {nullptr, 4, 1, {FMaj7, BHalfDim, EDom7, AMin7}},
+   {nullptr, 4, 1, {CMaj7, DMin7, DbDom7, CMaj7}}},
   {{"Cmaj7 D Cmaj7 Em7", 4, 2, {CMaj7, DMaj, CMaj7, EMin7}},
-   {"Cmaj7 D", 2, 2, {CMaj7, DMaj}}},
+   {"Cmaj7 D", 2, 2, {CMaj7, DMaj}},
+   {nullptr, 4, 2, {CMaj7, EMin7, DMaj, CMaj7}},
+   {nullptr, 4, 2, {COpen6, GSus4, Asus2, COpen6}},
+   {nullptr, 4, 2, {CMaj7, GMaj, DMaj, EMin7}},
+   {nullptr, 4, 2, {EMin7, DMaj, COpen6, CMaj7}}},
   {{"G C G D7", 4, 1, {GMaj, CMaj, GMaj, DDom7}},
-   {"G D C G", 4, 1, {GMaj, DMaj, CMaj, GMaj}}},
+   {"G D C G", 4, 1, {GMaj, DMaj, CMaj, GMaj}},
+   {nullptr, 4, 1, {GMaj, GMaj, CMaj, DDom7}},
+   {nullptr, 8, 1, {GMaj, CMaj, GMaj, GMaj, DMaj, DDom7, GMaj, GMaj}},
+   {nullptr, 4, 1, {CMaj, GMaj, DDom7, GMaj}},
+   {nullptr, 4, 1, {GMaj, AMin, DDom7, GMaj}}},
   {{"Cmaj7 A7 Dm7 G7", 4, 1, {CMaj7, ADom7, DMin7, GDom7}},
-   {"Cmaj7 Fmaj7 Dm7 G7", 4, 1, {CMaj7, FMaj7, DMin7, GDom7}}},
+   {"Cmaj7 Fmaj7 Dm7 G7", 4, 1, {CMaj7, FMaj7, DMin7, GDom7}},
+   {nullptr, 4, 1, {DMin7, GDom7, CMaj7, FMaj7}},
+   {nullptr, 8, 1, {CMaj7, EDom7, AMin7, DDom7, DMin7, GDom7, CMaj7, GDom7}},
+   {nullptr, 4, 1, {FMaj7, EMin7, DMin7, GDom7}},
+   {nullptr, 4, 1, {AMin7, DDom7, DMin7, GDom7}}},
   {{"C F G C", 4, 1, {CMaj, FMaj, GMaj, CMaj}},
-   {"Am C F G", 4, 1, {AMin, CMaj, FMaj, GMaj}}},
+   {"Am C F G", 4, 1, {AMin, CMaj, FMaj, GMaj}},
+   {nullptr, 4, 1, {CMaj, EMin7, AMin, FMaj}},
+   {nullptr, 4, 1, {FMaj, GMaj, EMin7, AMin}},
+   {nullptr, 4, 1, {AMin, FMaj, GMaj, ESus4}},
+   {nullptr, 4, 1, {CMaj, DMin, FMaj, GMaj}}},
   {{"Am F C G", 4, 1, {AMin, FMaj, CMaj, GMaj}},
-   {"Am G F G", 4, 1, {AMin, GMaj, FMaj, GMaj}}},
+   {"Am G F G", 4, 1, {AMin, GMaj, FMaj, GMaj}},
+   {nullptr, 4, 1, {AMin, EMin7, FMaj, GMaj}},
+   {nullptr, 4, 1, {FMaj, GMaj, AMin, AMin}},
+   {nullptr, 4, 1, {AMin, CMaj, GMaj, DMin}},
+   {nullptr, 4, 1, {AMinAdd9, FMaj7, DMin7, ESus4}}},
   {{"Am7 D7 Em7 Am7", 4, 1, {AMin7, DDom7, EMin7, AMin7}},
-   {"Cmaj7 Am7 Dm7 G7", 4, 1, {CMaj7, AMin7, DMin7, GDom7}}},
+   {"Cmaj7 Am7 Dm7 G7", 4, 1, {CMaj7, AMin7, DMin7, GDom7}},
+   {nullptr, 4, 1, {AMin7, DDom7, GMaj, AMin7}},
+   {nullptr, 4, 1, {DMin7, GDom7, CMaj7, FMaj7}},
+   {nullptr, 4, 1, {AMinAdd9, EMin7, DDom7, AMin7}},
+   {nullptr, 4, 1, {FMaj7, EMin7, DMin7, GDom7}}},
   {{"G F C G", 4, 1, {GMaj, FMaj, CMaj, GMaj}},
-   {"G C D G", 4, 1, {GMaj, CMaj, DMaj, GMaj}}},
+   {"G C D G", 4, 1, {GMaj, CMaj, DMaj, GMaj}},
+   {nullptr, 4, 1, {GMaj, FMaj, CMaj, FMaj}},
+   {nullptr, 4, 1, {GMaj, DMin, CMaj, GMaj}},
+   {nullptr, 4, 1, {CMaj, FMaj, GMaj, GMaj}},
+   {nullptr, 8, 1, {GMaj, GMaj, FMaj, CMaj, DMaj, CMaj, FMaj, GMaj}}},
   {{"C G Am F", 4, 1, {CMaj, GMaj, AMin, FMaj}},
-   {"Am F C G", 4, 1, {AMin, FMaj, CMaj, GMaj}}},
+   {"Am F C G", 4, 1, {AMin, FMaj, CMaj, GMaj}},
+   {nullptr, 4, 1, {FMaj, GMaj, EMin7, AMin}},
+   {nullptr, 4, 1, {CMaj, AMin, FMaj, GMaj}},
+   {nullptr, 4, 1, {AMin, GMaj, FMaj, CMaj}},
+   {nullptr, 4, 1, {CMaj, EMin7, FMaj, GMaj}}},
   {{"C Am G C", 4, 1, {CMaj, AMin, GMaj, CMaj}},
-   {"C F Am C", 4, 1, {CMaj, FMaj, AMin, CMaj}}},
+   {"C F Am C", 4, 1, {CMaj, FMaj, AMin, CMaj}},
+   {nullptr, 4, 1, {COpen6, Asus2, GSus4, COpen6}},
+   {nullptr, 4, 1, {AMin, CMaj, GMaj, AMin}},
+   {nullptr, 4, 1, {FMaj, COpen6, GSus4, CMaj}},
+   {nullptr, 4, 1, {CMaj, GMaj, AMin, COpen6}}},
   {{"Esus4 Fmaj7* Am E", 4, 1, {ESus4, FOpenMaj7, AMin, ESus4}},
-   {"Esus4 C6* Fmaj7* E", 4, 1, {ESus4, COpen6, FOpenMaj7, ESus4}}},
+   {"Esus4 C6* Fmaj7* E", 4, 1, {ESus4, COpen6, FOpenMaj7, ESus4}},
+   {nullptr, 4, 1, {ESus4, BOpenFlatTwo, FOpenMaj7, ESus4}},
+   {nullptr, 4, 1, {COpen6, ESus4, AMin, EOpenFlatNine}},
+   {nullptr, 4, 1, {ESus4, FOpenMaj7, COpen6, ESus4}},
+   {nullptr, 4, 1, {AMin, COpen6, BOpenFlatTwo, ESus4}}},
   {{"G C D G", 4, 1, {GMaj, CMaj, DMaj, GMaj}},
-   {"G G C D", 4, 1, {GMaj, GMaj, CMaj, DMaj}}},
+   {"G G C D", 4, 1, {GMaj, GMaj, CMaj, DMaj}},
+   {nullptr, 4, 1, {GMaj, CMaj, GMaj, DDom7}},
+   {nullptr, 4, 1, {GMaj, AMin, CMaj, GMaj}},
+   {nullptr, 4, 1, {CMaj, GMaj, DMaj, GMaj}},
+   {nullptr, 8, 1, {GMaj, GMaj, CMaj, CMaj, GMaj, DMaj, CMaj, GMaj}}},
   {{"12 BAR A7 D7 E7", 12, 1, {ADom7,ADom7,ADom7,ADom7,DDom7,DDom7,ADom7,ADom7,EDom7,DDom7,ADom7,EDom7}},
-   {"QUICK IV A7 D7 E7", 12, 1, {ADom7,DDom7,ADom7,ADom7,DDom7,DDom7,ADom7,ADom7,EDom7,DDom7,ADom7,EDom7}}},
+   {"QUICK IV A7 D7 E7", 12, 1, {ADom7,DDom7,ADom7,ADom7,DDom7,DDom7,ADom7,ADom7,EDom7,DDom7,ADom7,EDom7}},
+   {nullptr, 12, 1, {ADom7, DDom7, ADom7, ADom7, DDom7, DDom7, ADom7, ADom7, BHalfDim, EDom7, ADom7, EDom7}},
+   {nullptr, 8, 1, {ADom7, EDom7, DDom7, DDom7, ADom7, EDom7, ADom7, EDom7}},
+   {nullptr, 8, 1, {ADom7, ADom7, DDom7, DDom7, ADom7, EDom7, DDom7, ADom7}},
+   {nullptr, 4, 1, {ADom7, DDom7, ADom7, EDom7}}},
 };
 constexpr const char* styles[] = {"LO-FI", "SWING", "AMBIENT", "BLUEGRASS", "BOSSA NOVA",
                                    "8-BIT", "SYNTHWAVE", "R&B", "ROCK", "POP",
@@ -97,10 +153,18 @@ constexpr const char* styleScaleNames[jamStyleCount] = {
 constexpr Progression harmonicDeck[jamProgressionCount] = {
   {"Am Dm E7 Am", 4, 1, {AMin,DMin,EDom7,AMin}},
   {"Am F Dm E7", 4, 1, {AMin,FMaj,DMin,EDom7}},
+  {nullptr, 4, 1, {AMin, EDom7, DMin, EDom7}},
+  {nullptr, 4, 1, {DMin, AMin, EDom7, AMin}},
+  {nullptr, 4, 1, {AMin, FMaj, GSharpDim, EDom7}},
+  {nullptr, 4, 1, {FMaj, DMin, EDom7, AMin}},
 };
 constexpr Progression mixolydianDeck[jamProgressionCount] = {
   {"G F C G", 4, 1, {GMaj,FMaj,CMaj,GMaj}},
   {"G C F G", 4, 1, {GMaj,CMaj,FMaj,GMaj}},
+  {nullptr, 4, 1, {GMaj, DMin, FMaj, GMaj}},
+  {nullptr, 4, 1, {GMaj, CMaj, DMin, FMaj}},
+  {nullptr, 4, 1, {FMaj, CMaj, GMaj, GMaj}},
+  {nullptr, 4, 1, {GMaj, FMaj, DMin, CMaj}},
 };
 constexpr int deckStyle[jamScaleCount] = {Pop, Pop, Synthwave, Pop, ChinesePent, Synthwave, RnB, Rock, Ambient, Miyako, Blues};
 const Progression& progressionFor(int style, int mode, int choice) {
@@ -297,7 +361,7 @@ void jamFormatProgression(const JamStatus& jam,char* buffer,size_t size) {
   if (!size) return;
   buffer[0]=0;
   const auto& progression=progressionFor(jam.style,jam.scale,jam.progression);
-  if(progression.length==12) append(buffer,size,jam.progression?"QUICK IV":"12 BAR");
+  if(progression.length==12) append(buffer,size,jam.progression==1?"QUICK IV":"12 BAR");
   int previous=-1;
   for(int i=0;i<progression.length;++i) {
     const int chord=progression.chords[i];
@@ -1114,6 +1178,13 @@ void Jam::developPhrasePitches(bool statement) {
 
 void Jam::beginBar() {
   const int previousChord = status_.chord;
+  if (firstBar_ || status_.pendingStyle>=0) arrangementBar_=0;
+  else arrangementBar_=(arrangementBar_+1)%16;
+  if(!(arrangementBar_%4)){
+    int section=arrangementBar_/4;
+    // Introduce one more four-bar arrangement at each variation threshold.
+    grooveSection_=section && variation >= 1+(section-1)*33 ? section : 0;
+  }
   if (firstBar_) barInPhrase_ = 0;
   else barInPhrase_ = (barInPhrase_ + 1) % 4;
   firstBar_ = false;
@@ -1282,12 +1353,15 @@ void Jam::voiceChord() {
   for (int i = 0; i < 3; ++i) voicing_[i] = best[i];
 }
 
+#include "sections.inc"
+
 JamBeat Jam::beat(int step) const {
   JamBeat result{};
   const auto& chord = jamChord(status_.chord);
   const int bassRoot = closestPitch(42, chord.root, 33, 50);
   int bassPitch = bassRoot;
   uint16_t bassMask = 0x0101, harmonyMask = 0x0441;
+  const SectionGroove* section=grooveSection_?&sectionGrooves[status_.style][grooveSection_-1]:nullptr;
   const bool response = barInPhrase_ % 2 != 0;
   if (status_.style == LoFi) {
     if (on(response ? 0x0501 : 0x0141, step)) result.drums[0] = {36, 90, 1};
@@ -1350,7 +1424,7 @@ JamBeat Jam::beat(int step) const {
     if (on(response ? groove.replyHat : groove.hat, step)) result.drums[2] = {42, 42, 1};
     if (barInPhrase_ == 3 && (step == 14 || (status_.style == Rock && step == 15)))
       result.drums[1] = {38, uint8_t(status_.style == Rock ? 78 : 52), 1};
-    if (on(groove.bass, step)) {
+    if (on(section?section->bass:groove.bass, step)) {
       const bool fifth = step == 8 || (status_.style == RnB && step == 6);
       int pitch = fifth ? closestPitch(bassRoot, (chord.root + chord.intervals[2]) % 12, 33, 52) : bassRoot;
       if(status_.style==Synthwave) pitch=bassRoot+(step%4==2?12:0);
@@ -1358,7 +1432,7 @@ JamBeat Jam::beat(int step) const {
       if(status_.style==Rock&&step==14) pitch=closestPitch(bassRoot,(chord.root+chord.intervals[2])%12,33,52);
       result.bass = {uint8_t(pitch), uint8_t(step%4==0?101:83), groove.bassGate};
     }
-    if (on(groove.harmony, step)) {
+    if (on(section?section->harmony:groove.harmony, step)) {
       if (status_.style == ChipTune) {
         const int interval = chord.intervals[(step / 2) % chord.count];
         result.harmony[0] = {uint8_t(60 + chord.root + interval), 58, groove.harmonyGate};
@@ -1372,9 +1446,9 @@ JamBeat Jam::beat(int step) const {
     }
     return finishBeat(step, result);
   }
-  if (on(bassMask, step))
+  if (on(section?section->bass:bassMask, step))
     result.bass = {uint8_t(bassPitch), 83, uint8_t(status_.style == Ambient || status_.style == Miyako ? 51 : 12)};
-  if (on(harmonyMask, step)) {
+  if (on(section?section->harmony:harmonyMask, step)) {
     for (int i = 0; i < chord.count - 1; ++i)
       result.harmony[i] = {voicing_[i], uint8_t(status_.style == Bluegrass && step == 0 ? 32 : 55),
                            uint8_t(status_.style == Ambient || status_.style == Miyako ? 55 : status_.style == Bluegrass ? 3 : 10)};
@@ -1407,6 +1481,25 @@ JamBeat Jam::finishBeat(int step, JamBeat result) const {
       const int root = closestPitch(42, jamChord(status_.chord).root, 33, 50);
       result.bass = {uint8_t(root), uint8_t(step % 8 == 0 ? 93 : 74), 10};
     } else result.bass = {};
+  }
+  if(grooveSection_){
+    const auto& section=sectionGrooves[status_.style][grooveSection_-1];
+    uint16_t masks[]={section.kick,section.snare,section.hat};
+    // A closing pickup or a breath on beat four differentiates the final bar.
+    if(arrangementBar_%4==3){
+      if(status_.style==Ambient || status_.style==Miyako) masks[2]&=0x0fff;
+      else if(section.snare) masks[1]|=0x4000;
+    }
+    const uint8_t pitches[]={36,38,42};
+    for(int lane=0;lane<3;lane++){
+      auto& hit=result.drums[lane];
+      if(!on(masks[lane],step)){hit={};continue;}
+      if(!hit.velocity){
+        bool quiet=status_.style==Ambient || status_.style==Miyako;
+        int velocity=quiet?34:lane==0?83:lane==1?69:48;
+        hit={pitches[lane],uint8_t(velocity-(step%4?12:0)),1};
+      }
+    }
   }
   constexpr uint8_t drumNotes[]={36,38,42};
   for(int t=0;t<3;++t) if(on(drumReply_[t],step)) {
