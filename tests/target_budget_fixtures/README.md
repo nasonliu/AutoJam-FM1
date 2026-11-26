@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Target-budget fixtures
 
+[简体中文](README.zh-CN.md) · [English](README.md)
+
 Run `python3 tests/target_budget_test.py` from the repository root. The host runner
 also executes these standard-library tests without requiring a target build.
 CLI tests write only temporary files under ignored `build/` and clear inherited

@@ -1,5 +1,7 @@
 # AutoJam FM-1
 
+[简体中文](AUTOJAM.zh-CN.md) · [English](AUTOJAM.en.md)
+
 M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹琴，再按 REC 把下一句交给机器。若琴键仍按着，等最后一个键松开才结束录入。16 分音符是录入网格，每个音可以有自己的时长。最多录两小节、八个起音。
 
 ## 第一次玩，先用 AUTO
@@ -22,7 +24,7 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 | DRUMS 鼓机 / STEP EDIT 步进 | 鼓组 | 鼓件 | A–D 图案 | 衰减；按住 ENV 调音高 |
 | SETTINGS 设置 | 主音 | 调式 | 智能白键 | 主奏音量 |
 
-![FM-1_736 各页面和 K4 调音提示](docs/media/FM1-736-panels.png)
+![面板布局 各页面和 K4 调音提示](docs/media/FM1-736-panels.png)
 
 ## 控件
 
@@ -32,7 +34,7 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 | MASTER | 整机音量 |
 | K1 / K2 / K3 / K4（乐句、舞台页） | 速度、动机音高发展程度、旋律疏密、主奏音量 |
 | ALGORITHM / PRESETS | 选 14 种曲风 / 选 AUTO 或浏览各引擎的具名预置 |
-| SELECT / ARP | 选 P1 或 P2 / 切换进行 |
+| SELECT / ARP | 选 P1–P6 / 切换进行 |
 | SEQ | AUTO 自动走和弦；LOOP 先选和弦，弹一句后放手让它发展 |
 | SCL + 左侧八个白键 | 查看和选择八个和弦，播放中在小节线换和弦 |
 | FX + 白键 | 左起依次为大鼓、军鼓、闭镲、开镲、拍手、边击等 16 个打击音位；手敲节奏可参与旋律发展 |
@@ -52,9 +54,15 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 
 按 EDIT 进入 STEP EDIT。选 KICK 后，按从左数第 1、5、9、13 个白键，得到每拍一下的大鼓；K2 转到 SNARE，按第 5、13 键。再按同一个格可以取消。图案叠在当前曲风的鼓上，播放中切换图案会等到小节线。停播按 SAVE，把四组图案、动机及混音存入槽 D。
 
+## FM-1_737 的伴奏变化
+
+每种风格有六套和弦进行。乐句、舞台或鼓机页转 SELECT 可前后循环，ARP 可逐个向前切换。自动演奏中会在下一个四小节乐句开头接入所选进行；在 GLO 页可看当前生效的 P 编号和和弦。轨道页的 SELECT 继续用于选轨。P1、P2 保留原来的和弦顺序。
+
+乐句或舞台页转 K2（Variation）还会改变伴奏。连续播放 16 小节，可听到四个四小节段落。K2 为 0 时整轮使用基础律动；1–33 时第 2 段使用变奏；34–66 时第 3 段也使用变奏；67–100 时第 4 段也使用变奏。阈值在每一段开头读取。每种风格有独立的鼓、贝斯与和弦落点；在 LOOP 中仍可用白键选和弦、保留手敲的鼓和回应空间。
+
 ## 选风格、选调、手动接和弦
 
-ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-bit、Synthwave、R&B、Rock、Pop、中式五声、日式都节、Americana、Blues。GLO 的 K1 可选十二个主音或跟随风格，K2 可选风格默认、自然大/小调、和声小调、大小五声、Dorian、Mixolydian、Lydian、都节或 Blues。比如 K1 选 G、K2 选大调，再用 SELECT 切换 P1/P2，此时和弦和自动旋律一起移调。
+ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-bit、Synthwave、R&B、Rock、Pop、中式五声、日式都节、Americana、Blues。GLO 的 K1 可选十二个主音或跟随风格，K2 可选风格默认、自然大/小调、和声小调、大小五声、Dorian、Mixolydian、Lydian、都节或 Blues。比如 K1 选 G、K2 选大调，再用 SELECT 切换 P1–P6，此时和弦和自动旋律一起移调。
 
 按 SEQ 切到 LOOP。按住 SCL 看八个和弦，按对应白键选和弦，弹入动机后留出空间让机器接。HOME 的轨道页依次画大鼓、军鼓类、镲类、贝斯、和声和主奏的起音位置；该页 K1–K4 独立调四轨音量。转 SELECT 选主奏、贝斯、和声或鼓轨，再转 PRESETS 换音色或鼓组。转到最左的 AUTO 恢复该轨的风格默认值。每种风格记住自己的四轨配器，停播按 SAVE 会一起保存。鼓轨提供 9 套 Felucca 鼓和 32 套 SLOOP 合成鼓。
 
@@ -62,8 +70,8 @@ ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-b
 
 演奏可完全脱离电脑。USB MIDI 通道 16 的 F3–G5 对应面板琴键；CC66 值达到 64 相当于按一次 REC。MIDI Start、Stop 控制播放，节奏由本机 K1 决定。
 
-[下载 v1.2.0 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.2.0) · [构建依赖及 USB 安装说明](BUILDING.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，版本识别码为 `FM-1_736`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
+[下载 v1.3.0 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0) · [构建依赖及 USB 安装说明](BUILDING.zh-CN.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，识别码为 `FM-1_737`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
 
 硬件底座采用 Felucca 与其 BSP，原许可证和版权声明保留在本目录。旋律引擎移自 AutoJam，见 firmware/autojam 下的 Apache-2.0 许可证和文件头。
 
-FM-1_736 将屏幕上下半幅分开异步传输，伴奏在屏幕刷新期间继续步进。K1 的速度同时驱动伴奏和节拍同步延迟效果。
+固件将屏幕上下半幅分开异步传输，伴奏在屏幕刷新期间继续步进。K1 的速度同时驱动伴奏和节拍同步延迟效果。
