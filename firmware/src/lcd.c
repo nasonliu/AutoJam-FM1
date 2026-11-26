@@ -14,6 +14,11 @@
 static uint8_t lcd_small[64];
 static uint8_t lcd_busy;           /* a lcd_data DMA may still run; CS is low */
 
+// If a transfer stalls, fall back to the driver's bounded wait in lcd_sync.
+static int jam_display_ready(uint32_t elapsed){
+    return !lcd_busy || fm1_lcd_transfer_done() || elapsed>=150;
+}
+
 static void lcd_spin(uint32_t n)
 {
     for (volatile uint32_t i = 0; i < n; i++)

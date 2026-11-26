@@ -35,3 +35,5 @@ thanks the work below; each keeps its own licence (see [LICENSE](LICENSE), [LICE
   [bonszaimusic](https://www.youtube.com/@bonszaimusic) / [fgunited](https://github.com/fgunited)
   (external MIDI-clock sequencer and ARP phase drift fix, #269; TRS MIDI clock timestamping under CC load, #258;
   STEP REC during playback, #256)
+
+The expanded band uses SLOOP 2.8.5 factory drum definitions, level calibration and fixed-point drum synthesis, and adapted ANALOG, PHASE, LOFI, TRIO, VOICE and drawbar presets from [isod89/sloop-fm1](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56), GPL-3.0-only. Drum tables were generated from that revision's gen_drumkits.py and drumkit_levels.json. Jam supplies its own pitches, note lengths and rhythm.

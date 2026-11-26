@@ -6,9 +6,12 @@
 #undef gates
 #define irq_save() 0u
 #define irq_restore(flags) ((void)(flags))
+#ifndef st_load
 #define st_load(id,data,len) (-1)
 #define st_save(id,data,len) (-1)
 #define flash_ok 0
+#endif
+#define jam_display_ready(elapsed) 1
 #define ed_b(x) ((void)(x))
 #include "../firmware/autojam/panel.inc"
 
@@ -22,6 +25,7 @@ static void snapshot(const char *dir,int index){
     }
     fclose(f);
 }
+#ifndef AUTOJAM_NO_RENDER_MAIN
 int main(int argc,char **argv){
     if(argc<4)return 2;
     int style=atoi(argv[1]),solo=atoi(argv[2]);
@@ -48,3 +52,4 @@ int main(int argc,char **argv){
     }
     return fclose(w)!=0;
 }
+#endif
