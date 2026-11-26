@@ -4,6 +4,12 @@
 
 M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹琴，再按 REC 把下一句交给机器。若琴键仍按着，等最后一个键松开才结束录入。16 分音符是录入网格，每个音可以有自己的时长。最多录两小节、八个起音。
 
+## 738 试听
+
+先把轨道页的配器调到 AUTO，调式选风格默认。Blues 的低音在摇摆八分音上爬升，R&B 在小节末用半音接到下一和弦，都节让两组稀疏拨弦轮流回答。
+
+[九种风格对比试听](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-AB.m4a) · [曲谱、论文与逐风格听点](docs/STYLE-738.md)
+
 ## 第一次玩，先用 AUTO
 
 1. 把 MASTER 调到舒适音量，按 PLAY。默认是 Pop，先跟着鼓数“一、二、三、四”。
@@ -70,7 +76,7 @@ ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-b
 
 演奏可完全脱离电脑。USB MIDI 通道 16 的 F3–G5 对应面板琴键；CC66 值达到 64 相当于按一次 REC。MIDI Start、Stop 控制播放，节奏由本机 K1 决定。
 
-[下载 v1.3.0 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0) · [构建依赖及 USB 安装说明](BUILDING.zh-CN.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，识别码为 `FM-1_737`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
+[下载 v1.3.1 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) · [构建依赖及 USB 安装说明](BUILDING.zh-CN.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，识别码为 `FM-1_738`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
 
 硬件底座采用 Felucca 与其 BSP，原许可证和版权声明保留在本目录。旋律引擎移自 AutoJam，见 firmware/autojam 下的 Apache-2.0 许可证和文件头。
 

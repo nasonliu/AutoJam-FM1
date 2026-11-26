@@ -4,7 +4,13 @@
 
 Turn the M-VAVE FM-1 into a small band that can play call-and-response with you. Press **PLAY** to get lead, bass, harmony, and drums. Press **REC**, play a few notes, and press it again; the band will remember your pauses and durations, responding on the subsequent chords. The entire generation and synthesis process runs locally within the device.
 
-**[Download v1.3.0 Firmware (FM-1_737)](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0) · [Player guide](AUTOJAM.en.md) · [Building & USB Installation](BUILDING.md#install)**
+**[Download v1.3.1 Firmware (FM-1_738)](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) · [Player guide](AUTOJAM.en.md) · [Building & USB Installation](BUILDING.md#install)**
+
+## Listening to 738
+
+Select AUTO on each track and use the style scale. Listen for the climbing shuffle bass in Blues, the chromatic pickup into the next chord in R&B, and the space between two plucked answers in Miyako.
+
+[Nine-style A/B recording](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-AB.m4a) · [Scores, research and listening cues](docs/STYLE-738.md)
 
 ## Getting Started
 
@@ -16,7 +22,7 @@ Turn the M-VAVE FM-1 into a small band that can play call-and-response with you.
 
 FM-1_737 extends the progression of each style across P1–P6. Use **SELECT** or **ARP** to change progressions; on the standard performance page, **K2** controls the intensity of variation within a four-measure phrase. [737 Arrangement Operations](AUTOJAM.en.md)
 
-[Chaptered live recordings of 14 styles](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.0/FM1-737-live-14-styles.m4a) · [84 chord progressions](docs/FM1-737-progressions.csv)
+[Chaptered live recordings of 14 styles](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-live-14-styles.m4a) · [84 chord progressions](docs/FM1-737-progressions.csv)
 
 ### Audio Demo Archive · v1.1.0
 
@@ -40,6 +46,6 @@ The drum machine supports 41 kits, 16 white-key percussion positions, and four s
 
 This project ports the motif engine from the small guitar [AutoJam](https://github.com/nasonliu/AutoJam) onto the FM-1 audio and hardware base of [Felucca](https://github.com/hugelton/Felucca). The interaction for drum machine white-key percussion and performance feedback is referenced from [sloop-fm1](https://github.com/isod89/sloop-fm1). For attributions and licenses, see [CREDITS](CREDITS.md), [LICENSING](LICENSING.md), and the [Motif Engine License](firmware/autojam/LICENSE).
 
-Recursively clone to obtain fixed versions of the BSP and sound sources. Build dependencies can be found in [BUILDING](BUILDING.md). After configuring the SDK and toolchain according to the documentation, run `./build.sh` to output `build/AutoJam-FM1.fwsc` (Device ID FM-1_737).
+Recursively clone to obtain fixed versions of the BSP and sound sources. Build dependencies can be found in [BUILDING](BUILDING.md). After configuring the SDK and toolchain according to the documentation, run `./build.sh` to output `build/AutoJam-FM1.fwsc` (Device ID FM-1_738).
 
-Recorded all 14 styles on a single FM-1 at 110 BPM, with at least 16 measures per style. Total of 3,612 steps, with a maximum scheduling latency of 2 ms. Audio buffer timeout and USB packet loss were both 0, with 95 cumulative instances of early voice release. [Per-style live data](docs/FM1-737-timing.csv)
+Recorded all 14 styles on a single FM-1 at 110 BPM, with at least 16 measures per style. Total of 3,612 steps, with a maximum scheduling latency of 2 ms. Audio buffer timeout and USB packet loss were both 0, with 31 cumulative instances of early voice release. [Per-style live data](docs/FM1-738-timing.csv)
