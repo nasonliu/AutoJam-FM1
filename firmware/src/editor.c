@@ -436,7 +436,7 @@ static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0
     int16_t *vp;
     const param_desc_t *d;
     if(cmd==111 && !na){ed_begin(cmd);jam_report();ed_send();return;}
-    if(cmd==112 && na<=1){ed_begin(cmd);jam_timing_report(a,na);ed_send();return;}
+    if(cmd==112 && na<=2){ed_begin(cmd);jam_timing_report(a,na);ed_send();return;}
     if (!ed_args_ok(cmd, a, na))
         return;
     if ((cmd >= ED_SMP_BEGIN && cmd <= ED_SMP_INFO) || (cmd >= ED_BACKUP_LIST && cmd <= ED_BACKUP_PUT) ||

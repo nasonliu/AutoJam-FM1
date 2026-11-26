@@ -241,6 +241,7 @@ static void jam_boot(void){
        data.controls.tempo>=40 && data.controls.tempo<=220 && data.controls.tone>=0 && data.controls.tone<=sound_count() &&
        data.controls.style>=0 && data.controls.style<14 && aj_import(data.notes,data.count)){
         knobs=data.controls;
+        knobs.progression=clamp(knobs.progression,0,aj_progression_count()-1);
         if((size==sizeof *saved || size==sizeof session) && saved->rhythm_data.bank<4 && saved->rhythm_data.pad<16 && saved->rhythm_data.kit<=9)
             rhythm=saved->rhythm_data;
         if(size==sizeof data){static const uint8_t old_tones[]={1,13,19,24,29,43};knobs.tone=old_tones[clamp(knobs.tone,0,5)];}
@@ -285,7 +286,7 @@ static void jam_poll(void) {
     if(button(pressed,B_HOME)){if(config_page)config_page=0;else stage=(stage+1)%VIEW_COUNT;}
     if(button(pressed,B_GLO))config_page=!config_page;
     if(button(pressed,B_SEQ) && !recording){knobs.automatic=!knobs.automatic;config_apply();}
-    if(button(pressed,B_ARP)){knobs.progression^=1;config_apply();control_value("PROGRESSION P",knobs.progression+1);}
+    if(button(pressed,B_ARP)){knobs.progression=(knobs.progression+1)%aj_progression_count();config_apply();control_value("PROGRESSION P",knobs.progression+1);}
     if(button(pressed,B_OCTUP))knobs.oct=clamp(knobs.oct+1,-2,2);
     if(button(pressed,B_OCTDN))knobs.oct=clamp(knobs.oct-1,-2,2);
     int s=panel_enc(EN_ALGO);
@@ -294,7 +295,7 @@ static void jam_poll(void) {
     int track_view=stage==VIEW_TRACKS && !config_page;
     s=panel_enc(EN_SELECT);
     if(s && track_view)selected_track=clamp(selected_track+s,0,3);
-    else if(s){knobs.progression=s>0;config_apply();control_value("PROGRESSION P",knobs.progression+1);}
+    else if(s){int n=aj_progression_count();knobs.progression=(knobs.progression+s%n+n)%n;config_apply();control_value("PROGRESSION P",knobs.progression+1);}
     s=panel_enc(EN_PRESET);
     if(s)select_sound(track_view?selected_track:LEAD,s);
     for(int i=0;i<4;i++){
@@ -377,11 +378,14 @@ static void jam_report(void){
 // SysEx 112: optional style for a stopped audition, never saves. Counters cover the last transport run.
 static void jam_timing_report(const uint8_t *args,unsigned n){
     if(n && !playing && args[0]<NELEM(band_styles)){
-        knobs.style=args[0];config_apply();apply_band();
+        knobs.style=args[0];
+        if(n>1 && args[1]<aj_progression_count())knobs.progression=args[1];
+        config_apply();apply_band();
     }
     ed_b(applied_style);ed_b(playing);ed_b(knobs.tempo);ed_b(knobs.tempo>>7);
     uint32_t values[]={timed_steps,latest_dispatch,late_steps};
     for(unsigned i=0;i<NELEM(values);i++)for(int shift=0;shift<32;shift+=7)ed_b(values[i]>>shift);
+    ed_b(knobs.progression);
 }
 // Called once per main-loop pass. The matrix scanner dithers brightness between passes.
 static void jam_lights(uint32_t now,uint32_t keys,uint32_t buttons){
@@ -515,7 +519,8 @@ static void jam_draw(void){
     if(button(buttons,B_SCL)){
         for(int i=0;i<8;i++){char name[20];aj_palette(i,name);int x=5+i%4*58,y=1+i/4*40;cv_rect(x,y,55,38,0x19c8);char n[4];fmt_int(n,i+1);cv_text(x+4,y+2,&AF_S,n,AJ_BAND);cv_text(x+4,y+19,&AF_S,name,AJ_FG);}
     }else if(config_page){
-        char prog[48],chord[20],next[20],scale[24];aj_names(chord,next,scale);aj_progression(prog);cv_text(8,4,&AF_S,prog,AJ_FG);cv_text(8,28,&AF_M,scale,AJ_BAND);
+        char prog[48],chord[20],next[20],scale[24];aj_names(chord,next,scale);aj_progression(prog);char preset[]="P1";preset[1]+=aj_current_progression();
+        cv_text(5,4,&AF_S,preset,AJ_YOU);cv_text(26,4,&AF_S,prog,AJ_FG);cv_text(8,28,&AF_M,scale,AJ_BAND);
         cv_text(8,51,&AF_S,"GLO / HOME   Back",AJ_FG);
         cv_text(8,67,&AF_S,knobs.smart?"WHITE KEYS: SCALE":"KEYBOARD: CHROMATIC",AJ_YOU);
     }else if(stage==VIEW_STAGE){
