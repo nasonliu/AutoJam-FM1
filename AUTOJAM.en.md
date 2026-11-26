@@ -4,6 +4,12 @@
 
 M-VAVE FM-1 Standalone Improvisation Firmware. Press PLAY at startup to let the band perform; press REC to play, then press REC again to hand the next phrase over to the machine. If a key is still held down, recording will only end once the last key is released. The 16th note serves as the input grid, where each note can have its own duration. Supports up to two bars and eight attacks.
 
+## Listening to 738
+
+Select AUTO on each track and use the style scale. Listen for the climbing shuffle bass in Blues, the chromatic pickup into the next chord in R&B, and the space between two plucked answers in Miyako.
+
+[Nine-style A/B recording](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-AB.m4a) · [Scores, research and listening cues](docs/STYLE-738.md)
+
 ## First time playing? Use AUTO first
 
 1. Adjust MASTER to a comfortable volume and press PLAY. The default is Pop; start by counting "one, two, three, four" along with the drums.
@@ -70,7 +76,7 @@ Press SEQ to switch to LOOP. Hold SCL to view eight chords, press the correspond
 
 Performance can be completely decoupled from a computer. USB MIDI Channel 16 F3–G5 corresponds to the panel keys; a CC66 value of 64 or higher is equivalent to one REC press. MIDI Start and Stop control playback, and the tempo is determined by the device's K1.
 
-Download the [v1.3.0 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_737`. Follow the migration instructions for the firmware currently on the device.
+Download the [v1.3.1 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_738`. Follow the migration instructions for the firmware currently on the device.
 
 The hardware base uses Felucca and its BSP; the original license and copyright notices are preserved in this directory. The Melody engine was moved from AutoJam; see the Apache-2.0 license and file headers under `firmware/autojam`.
 

@@ -1501,6 +1501,73 @@ JamBeat Jam::finishBeat(int step, JamBeat result) const {
       }
     }
   }
+  // Keep the recorded lead intact. These gestures belong to accompaniment.
+  if(status_.automatic){
+    const auto& chord=jamChord(status_.chord);
+    const bool response=barInPhrase_%2!=0;
+    int root=closestPitch(42,chord.root,33,50);
+    switch(status_.style){
+    case LoFi:
+      if(result.drums[2].velocity)result.drums[2].velocity=step%4?37:52;
+      for(auto& h:result.harmony)if(h.velocity){h.gate=7;h.velocity=step%4?48:62;}
+      break;
+    case Ambient:
+      // Stagger the pad's upper voice against the sustained lower voices.
+      if(result.harmony[0].velocity){result.harmony[2]={};result.harmony[0].gate=56;}
+      if(step==(response?10:6))result.harmony[2]={voicing_[2],43,30};
+      break;
+    case Synthwave:
+      if(result.bass.velocity){result.bass.note=root+(step%4?12:0);result.bass.gate=5;}
+      break;
+    case RnB:
+      if(result.bass.velocity && step%4)result.bass.note=root+(step<8?chord.intervals[2]:chord.intervals[1]);
+      if(response && step==15)result.bass={uint8_t(closestPitch(43,jamChord(nextChord()).root,35,51)-1),67,3};
+      break;
+    case Rock:
+      if(result.harmony[0].velocity){
+        result.harmony[1]={}; // POWER STAB supplies its own fifth and octave.
+        result.harmony[0].gate=step%8?4:11;
+        result.harmony[0].velocity=step%8?71:88;
+      }
+      break;
+    case Pop:
+      if(result.drums[2].velocity && !grooveSection_ && !response)result.drums[2]={};
+      if(response && step==14)result.harmony[0]={voicing_[0],63,5};
+      break;
+    case ChinesePent:
+      if(status_.scale==ScaleStyle){
+        // Plucked answers shadow the flute with an adjacent pentatonic tone.
+        if(result.harmony[0].velocity){
+          int start=voicing_[0];
+          while(!jamScaleTone(ChinesePent,status_.chord,start))++start;
+          result.harmony[0]={uint8_t(start),68,8};
+          result.harmony[1]={};result.harmony[2]={};
+        }
+        if(step==(response?14:6)){
+          int next=voicing_[0]+1;
+          while(!jamScaleTone(ChinesePent,status_.chord,next))++next;
+          result.harmony[0]={uint8_t(next),54,3};
+        }
+      }
+      break;
+    case Miyako:
+      if(status_.scale==ScaleStyle){
+        // E-F-A and B-C-E share the same lower-semitone tetrachord.
+        int base=response?71:64;
+        for(auto& h:result.harmony)h={};
+        if(step==0 || step==6 || step==8)
+          result.harmony[0]={uint8_t(base+(step==6?1:step==8?5:0)),uint8_t(step==6?52:73),uint8_t(step==8?20:7)};
+      }
+      break;
+    case Blues:
+      if(!(step&1)){
+        static constexpr uint8_t boogie[]={0,4,7,9,10,9,7,4};
+        result.bass={uint8_t(root+boogie[step/2]),uint8_t(step%4?73:94),5};
+      }
+      break;
+    default:break;
+    }
+  }
   constexpr uint8_t drumNotes[]={36,38,42};
   for(int t=0;t<3;++t) if(on(drumReply_[t],step)) {
     const uint8_t velocity=on(drumTheme_[t],step)?(t==2?76:98):(t==2?52:68);

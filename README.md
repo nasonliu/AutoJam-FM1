@@ -4,7 +4,13 @@
 
 把 M-VAVE FM-1 变成一支可以跟你接句的小乐队。按 **PLAY** 就有主奏、贝斯、和声和鼓。按 **REC** 弹几个音，再按一次，乐队会记住你的停顿和长短，在接下来的和弦上回答。整套生成与合成都在琴内运行。
 
-**[下载 v1.3.0 固件（FM-1_737）](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0) · [中文操作指南](AUTOJAM.zh-CN.md) · [构建与 USB 安装](BUILDING.zh-CN.md)**
+**[下载 v1.3.1 固件（FM-1_738）](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) · [中文操作指南](AUTOJAM.zh-CN.md) · [构建与 USB 安装](BUILDING.zh-CN.md)**
+
+## 738 试听
+
+先把轨道页的配器调到 AUTO，调式选风格默认。Blues 的低音在摇摆八分音上爬升，R&B 在小节末用半音接到下一和弦，都节让两组稀疏拨弦轮流回答。
+
+[九种风格对比试听](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-AB.m4a) · [曲谱、论文与逐风格听点](docs/STYLE-738.md)
 
 ## 上手玩
 
@@ -16,7 +22,7 @@
 
 FM-1_737 将每种风格的进行扩展到 P1–P6。SELECT 或 ARP 可换进行，普通演奏页 K2 控制四小节段落的变化幅度。[737 编配操作](AUTOJAM.zh-CN.md#fm-1_737-的伴奏变化)
 
-[14 种风格的分章真机录音](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.0/FM1-737-live-14-styles.m4a) · [84 套和弦进行表](docs/FM1-737-progressions.csv)
+[14 种风格的分章真机录音](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.3.1/FM1-738-live-14-styles.m4a) · [84 套和弦进行表](docs/FM1-737-progressions.csv)
 
 ### 试听存档 · v1.1.0
 
@@ -40,6 +46,6 @@ FM-1_737 支持 125 个旋律预置和 41 套鼓。转 ALGORITHM 选 14 种编�
 
 本项目将小吉他 [AutoJam](https://github.com/nasonliu/AutoJam) 的动机引擎移植到 [Felucca](https://github.com/hugelton/Felucca) 的 FM-1 音频与硬件底座上。鼓机的白键打击和演奏反馈交互参考了 [sloop-fm1](https://github.com/isod89/sloop-fm1)。归属及许可证见 [CREDITS](CREDITS.zh-CN.md)、[LICENSING](LICENSING.zh-CN.md) 和 [动机引擎许可证](firmware/autojam/LICENSE)。
 
-递归克隆以取得固定版本的 BSP 和音源。构建依赖见 [BUILDING](BUILDING.zh-CN.md)。按文档配置 SDK 和工具链后运行 `./build.sh`，输出 `build/AutoJam-FM1.fwsc`（设备识别码 FM-1_737）。
+递归克隆以取得固定版本的 BSP 和音源。构建依赖见 [BUILDING](BUILDING.zh-CN.md)。按文档配置 SDK 和工具链后运行 `./build.sh`，输出 `build/AutoJam-FM1.fwsc`（设备识别码 FM-1_738）。
 
-在一台 FM-1 上以 110 BPM 录制全部 14 种风格，每种至少 16 小节。共 3,612 步，最大调度延迟 2 ms。音频缓冲超时和 USB 丢包均为 0，累计 95 次声部提前释放。[逐风格真机数据](docs/FM1-737-timing.csv)
+在一台 FM-1 上以 110 BPM 录制全部 14 种风格，每种至少 16 小节。共 3,612 步，最大调度延迟 2 ms。音频缓冲超时和 USB 丢包均为 0，累计 31 次声部提前释放。[逐风格真机数据](docs/FM1-738-timing.csv)

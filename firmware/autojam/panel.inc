@@ -53,7 +53,7 @@ static void set_track(int t){
     if(t==CHORD)trk[t].p[P_VOICE]=V_POLY;
     if(!choices[applied_style][t] && t==CHORD && (applied_style==1 || applied_style==3))
         trk[t].p[P_REL]=clamp(trk[t].p[P_REL],0,25);
-    if(t==BASS && !choices[applied_style][BASS]){
+    if(t==BASS && track_patch[t].engine==12 && !choices[applied_style][BASS]){
         // Preserve the order of the original fourteen FM bass modulation depths.
         static const int8_t depth[]={4,-5,-9,-4,-2,4,12,7,14,-1,-4,-11,-2,1};
         trk[t].p[P_E2]=depth[applied_style];
