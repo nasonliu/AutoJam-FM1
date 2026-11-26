@@ -1,0 +1,85 @@
+﻿Style / 风格,Progression / 进行,Bars / 小节数,One chord per bar / 每小节和弦
+LO-FI,P1,4,Am7 | Fmaj7 | Cmaj7 | G7
+LO-FI,P2,4,C | G | Am | F
+LO-FI,P3,4,Fmaj7 | Em7 | Dm7 | G7
+LO-FI,P4,4,Am(add9) | Em7 | Fmaj7 | G7
+LO-FI,P5,4,Dm7 | Em7 | Am7 | Am7
+LO-FI,P6,6,Cmaj7 | Em7 | Fmaj7 | Dm7 | G7 | Cmaj7
+SWING,P1,4,Dm7 | G7 | Cmaj7 | Cmaj7
+SWING,P2,4,Cmaj7 | Am7 | Dm7 | G7
+SWING,P3,8,Cmaj7 | E7 | Am7 | D7 | Dm7 | G7 | Cmaj7 | G7
+SWING,P4,4,Dm7 | G7 | Em7 | A7
+SWING,P5,4,Fmaj7 | Bm7b5 | E7 | Am7
+SWING,P6,4,Cmaj7 | Dm7 | Db7 | Cmaj7
+AMBIENT,P1,8,Cmaj7 | Cmaj7 | D | D | Cmaj7 | Cmaj7 | Em7 | Em7
+AMBIENT,P2,4,Cmaj7 | Cmaj7 | D | D
+AMBIENT,P3,8,Cmaj7 | Cmaj7 | Em7 | Em7 | D | D | Cmaj7 | Cmaj7
+AMBIENT,P4,8,C6* | C6* | Gsus4 | Gsus4 | Asus2 | Asus2 | C6* | C6*
+AMBIENT,P5,8,Cmaj7 | Cmaj7 | G | G | D | D | Em7 | Em7
+AMBIENT,P6,8,Em7 | Em7 | D | D | C6* | C6* | Cmaj7 | Cmaj7
+BLUEGRASS,P1,4,G | C | G | D7
+BLUEGRASS,P2,4,G | D | C | G
+BLUEGRASS,P3,4,G | G | C | D7
+BLUEGRASS,P4,8,G | C | G | G | D | D7 | G | G
+BLUEGRASS,P5,4,C | G | D7 | G
+BLUEGRASS,P6,4,G | Am | D7 | G
+BOSSA NOVA,P1,4,Cmaj7 | A7 | Dm7 | G7
+BOSSA NOVA,P2,4,Cmaj7 | Fmaj7 | Dm7 | G7
+BOSSA NOVA,P3,4,Dm7 | G7 | Cmaj7 | Fmaj7
+BOSSA NOVA,P4,8,Cmaj7 | E7 | Am7 | D7 | Dm7 | G7 | Cmaj7 | G7
+BOSSA NOVA,P5,4,Fmaj7 | Em7 | Dm7 | G7
+BOSSA NOVA,P6,4,Am7 | D7 | Dm7 | G7
+8-BIT,P1,4,C | F | G | C
+8-BIT,P2,4,Am | C | F | G
+8-BIT,P3,4,C | Em7 | Am | F
+8-BIT,P4,4,F | G | Em7 | Am
+8-BIT,P5,4,Am | F | G | Esus4
+8-BIT,P6,4,C | Dm | F | G
+SYNTHWAVE,P1,4,Am | F | C | G
+SYNTHWAVE,P2,4,Am | G | F | G
+SYNTHWAVE,P3,4,Am | Em7 | F | G
+SYNTHWAVE,P4,4,F | G | Am | Am
+SYNTHWAVE,P5,4,Am | C | G | Dm
+SYNTHWAVE,P6,4,Am(add9) | Fmaj7 | Dm7 | Esus4
+R&B,P1,4,Am7 | D7 | Em7 | Am7
+R&B,P2,4,Cmaj7 | Am7 | Dm7 | G7
+R&B,P3,4,Am7 | D7 | G | Am7
+R&B,P4,4,Dm7 | G7 | Cmaj7 | Fmaj7
+R&B,P5,4,Am(add9) | Em7 | D7 | Am7
+R&B,P6,4,Fmaj7 | Em7 | Dm7 | G7
+ROCK,P1,4,G | F | C | G
+ROCK,P2,4,G | C | D | G
+ROCK,P3,4,G | F | C | F
+ROCK,P4,4,G | Dm | C | G
+ROCK,P5,4,C | F | G | G
+ROCK,P6,8,G | G | F | C | D | C | F | G
+POP,P1,4,C | G | Am | F
+POP,P2,4,Am | F | C | G
+POP,P3,4,F | G | Em7 | Am
+POP,P4,4,C | Am | F | G
+POP,P5,4,Am | G | F | C
+POP,P6,4,C | Em7 | F | G
+CHINESE PENT,P1,4,C | Am | G | C
+CHINESE PENT,P2,4,C | F | Am | C
+CHINESE PENT,P3,4,C6* | Asus2 | Gsus4 | C6*
+CHINESE PENT,P4,4,Am | C | G | Am
+CHINESE PENT,P5,4,F | C6* | Gsus4 | C
+CHINESE PENT,P6,4,C | G | Am | C6*
+MIYAKO,P1,4,Esus4 | Fmaj7* | Am | Esus4
+MIYAKO,P2,4,Esus4 | C6* | Fmaj7* | Esus4
+MIYAKO,P3,4,Esus4 | Baddb2* | Fmaj7* | Esus4
+MIYAKO,P4,4,C6* | Esus4 | Am | Eaddb9*
+MIYAKO,P5,4,Esus4 | Fmaj7* | C6* | Esus4
+MIYAKO,P6,4,Am | C6* | Baddb2* | Esus4
+AMERICANA,P1,4,G | C | D | G
+AMERICANA,P2,4,G | G | C | D
+AMERICANA,P3,4,G | C | G | D7
+AMERICANA,P4,4,G | Am | C | G
+AMERICANA,P5,4,C | G | D | G
+AMERICANA,P6,8,G | G | C | C | G | D | C | G
+BLUES,P1,12,A7 | A7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7
+BLUES,P2,12,A7 | D7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7
+BLUES,P3,12,A7 | D7 | A7 | A7 | D7 | D7 | A7 | A7 | Bm7b5 | E7 | A7 | E7
+BLUES,P4,8,A7 | E7 | D7 | D7 | A7 | E7 | A7 | E7
+BLUES,P5,8,A7 | A7 | D7 | D7 | A7 | E7 | D7 | A7
+BLUES,P6,4,A7 | D7 | A7 | E7

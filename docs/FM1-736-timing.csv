@@ -1,4 +1,4 @@
-﻿风格,伴奏 BPM,已触发步数,最大调度延迟 ms,延迟超过 5 ms 的步数,音频缓冲超时次数,过载削减声部数,提前释放声部计数,USB 缓冲欠载,USB 缓冲溢出,USB 丢包计数,USB 录音峰值 dBFS
+﻿风格 / Style,伴奏 BPM / Tempo BPM,已触发步数 / Steps,最大调度延迟 ms / Worst delay ms,延迟超过 5 ms 的步数 / Steps over 5 ms,音频缓冲超时次数 / Audio timeouts,过载削减声部数 / Voices shed,提前释放声部计数 / Early voice releases,USB 缓冲欠载 / USB underruns,USB 缓冲溢出 / USB overruns,USB 丢包计数 / USB missed packets,USB 录音峰值 dBFS / Peak dBFS
 Lo-fi,110,65,1,0,0,0,2,0,0,0,-4.4
 Swing,110,65,2,0,0,0,1,0,0,0,-4.95
 Ambient,110,65,1,0,0,0,0,0,0,0,-5.93

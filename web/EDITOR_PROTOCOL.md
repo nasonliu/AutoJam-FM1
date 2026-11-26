@@ -1,5 +1,7 @@
 # Felucca editor protocol (SysEx over USB-MIDI)
 
+[简体中文](EDITOR_PROTOCOL.zh-CN.md) · [English](EDITOR_PROTOCOL.md)
+
 The firmware side is `firmware/src/editor.c`. Commands 1-15, track selection, dumps, step reads
 and parameter writes (27, 29, 30, 31) were checked on hardware. `tests/editor_test.c` also exercises the real C
 handler, malformed transfers and stop timeouts against simulated flash. User-preset
@@ -1248,3 +1250,7 @@ device gone at ~0.3 s, the MIDI port gone at ~0.57 s and back at ~1.15 s; ON -> 
 at ~0.6 s while the MIDI port was not seen to disappear at all (so do not wait for a disconnect event: after
 a real change, wait ~1.5 s and open again). What the editor sends in that window is lost, `WATCH` ends with the
 bus reset (send `INFO` and `WATCH` again after reconnecting), and a backup in progress answers rc 5 (stale).
+
+## AutoJam FM-1 USB
+
+Command 111 takes no arguments. Its reply starts with format version, playing, recording, waiting, step, two phrase counters, lead pitch and stored note count, followed by three bytes per stored note. Query 112 without arguments, or send a style (0–13) and optional progression (0–5) while stopped for a temporary audition. Its reply contains style, playing, tempo (two little-endian seven-bit bytes), total steps, maximum dispatch delay in milliseconds, steps delayed over 5 ms, then progression. Each of the three counters occupies five little-endian seven-bit bytes and covers the last transport run.

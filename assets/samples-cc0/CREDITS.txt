@@ -2,6 +2,8 @@ Samples from Versilian Studios' VSCO-2 Community Edition and VCSL, both released
 under CC0 1.0 (public domain). Thanks to Versilian Studios / Sam Gossner.
 Only the first ~1 s of each file is used.
 
+采样来自 Versilian Studios（Sam Gossner）的 VSCO-2 Community Edition 与 VCSL，均采用 CC0 1.0 公有领域贡献。构建使用每个采样开头约一秒。
+
 PIANO/00_GPiano_sus_C1_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v2_rr1_Player.wav
 PIANO/01_GPiano_sus_C2_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav
 PIANO/02_GPiano_sus_C3_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav

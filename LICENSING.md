@@ -1,5 +1,7 @@
 # Felucca licensing
 
+[简体中文](LICENSING.zh-CN.md) · [English](LICENSING.md)
+
 Felucca is free software, licensed under the GNU General Public License, version 3 only
 (`GPL-3.0-only`, full text in `LICENSE`). That covers the code and its own assets. A few
 bundled or ported parts keep their own licences; they are listed below, and their licence

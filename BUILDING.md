@@ -1,5 +1,7 @@
 # Building AutoJam FM-1 for the M-VAVE FM-1
 
+[简体中文](BUILDING.zh-CN.md) · [English](BUILDING.md)
+
 This repository builds firmware for the FM-1 only. Host-side tests are development tools, not supported application platforms.
 
 The build makes three files in `build/`:
@@ -22,7 +24,7 @@ git clone --recurse-submodules https://github.com/nasonliu/AutoJam-FM1.git
 
 In a clone made without it, run `git submodule update --init` once. GitHub's "Download ZIP" and the source archives
 it adds to a release leave `firmware/engines/` and `firmware/bsp/` empty; each release also has
-`AutoJam-FM1_736-source.tar.gz`, the whole source with the submodules' files in it. The build stops with
+`AutoJam-FM1_737-source.tar.gz`, the whole source with the submodules' files in it. The build stops with
 "firmware/engines is empty" or "firmware/bsp is empty" when they are missing.
 
 ## Prerequisites (macOS)
@@ -60,7 +62,7 @@ On Linux x86-64 the toolchain runs natively and Docker is not needed.
 `JIELI_TOOLCHAIN` and `AC79_SDK` override the default locations
 (`~/.jieli/toolchain`, `~/fw-AC79_AIoT_SDK`).
 
-For AutoJam v1.2.0 use the plain `./build.sh` command above. It produces the device identity `FM-1_736`. The pinned BSP and engines can be checked out unmodified. AutoJam's MPL-2.0 input driver overlay in `firmware/hal/fm1_input.h` synchronizes the LED envelope to the transport clock.
+For AutoJam v1.3.0 use the plain `./build.sh` command above. It produces the device identity `FM-1_737`. The pinned BSP and engines can be checked out unmodified. AutoJam's MPL-2.0 input driver overlay in `firmware/hal/fm1_input.h` synchronizes the LED envelope to the transport clock.
 
 Build options (environment, `0` or `1`; defaults in `firmware/src/felucca.c`, `core.h` and `icons.c`):
 
@@ -134,12 +136,12 @@ does the same for the cost files.
 
 ## Install
 
-Download **AutoJam-FM1_736.fwsc** from the [AutoJam v1.2.0 release](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.2.0). On a device already running AutoJam with its USB updater, stop playback and save the session, connect by USB, then run the following commands from the source directory. Give the installer the path to the downloaded file. After the reboot, the last command should report `FM-1_736 [running]`.
+Download **AutoJam-FM1_737.fwsc** from the [AutoJam v1.3.0 release](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.0). On a device already running AutoJam with its USB updater, stop playback and save the session, connect by USB, then run the following commands from the source directory. Give the installer the path to the downloaded file. After the reboot, the last command should report `FM-1_737 [running]`.
 
 ```sh
 python3 -m pip install mido python-rtmidi
 python3 tools/fm1_install.py --info
-python3 tools/fm1_install.py /path/to/AutoJam-FM1_736.fwsc
+python3 tools/fm1_install.py /path/to/AutoJam-FM1_737.fwsc
 python3 tools/fm1_install.py --info
 ```
 

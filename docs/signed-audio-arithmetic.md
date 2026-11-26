@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Signed audio scaling and phase wrapping
 
+[简体中文](signed-audio-arithmetic.zh-CN.md) · [English](signed-audio-arithmetic.md)
+
 Strict UBSan exposes left shifts of negative audio/feedback values in the DC
 blocker, low-cut filter, FM6 velocity and sine-LFO scaling, and PHYS output.
 Replace these bounded power-of-two scalings with multiplication. Keep the

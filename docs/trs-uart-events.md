@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Polled TRS UART receive events
 
+[简体中文](trs-uart-events.zh-CN.md) · [English](trs-uart-events.md)
+
 On WL82, read a receive batch only when RX pending (bit 14) or overtime pending
 (bit 11) is set. The AC79NN SDK V1.2.1_2023-12-13 `uartx_isr` in
 `cpu/wl82/liba/cpu.a` gates on those events and uses the sequence RDC, `csync`,

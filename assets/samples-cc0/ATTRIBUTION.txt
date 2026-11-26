@@ -6,6 +6,8 @@ Sources: Versilian Studios (Sam Gossner)
   VSCO-2 Community Edition  https://github.com/sgossner/VSCO-2-CE  (repository licence: CC0-1.0)
   VCSL                      https://github.com/sgossner/VCSL       (repository licence: CC0-1.0)
 
+采样来自 Versilian Studios（Sam Gossner）的 VSCO-2 Community Edition 与 VCSL，均采用 CC0 1.0 公有领域贡献。采集于 2026-10-02，每个文件获取了开头约 400 KB。下列条目给出原始来源。
+
 PIANO/00_GPiano_sus_C1_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v2_rr1_Player.wav
 PIANO/01_GPiano_sus_C2_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav
 PIANO/02_GPiano_sus_C3_v2_rr1_Player.wav  <-  sgossner/VCSL: Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav
