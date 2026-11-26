@@ -22,7 +22,7 @@ git clone --recurse-submodules https://github.com/nasonliu/AutoJam-FM1.git
 
 In a clone made without it, run `git submodule update --init` once. GitHub's "Download ZIP" and the source archives
 it adds to a release leave `firmware/engines/` and `firmware/bsp/` empty; each release also has
-`AutoJam-FM1-source.tar.gz`, the whole source with the submodules' files in it. The build stops with
+`AutoJam-FM1_736-source.tar.gz`, the whole source with the submodules' files in it. The build stops with
 "firmware/engines is empty" or "firmware/bsp is empty" when they are missing.
 
 ## Prerequisites (macOS)
@@ -60,11 +60,7 @@ On Linux x86-64 the toolchain runs natively and Docker is not needed.
 `JIELI_TOOLCHAIN` and `AC79_SDK` override the default locations
 (`~/.jieli/toolchain`, `~/fw-AC79_AIoT_SDK`).
 
-`./build.sh --release 1.8.1` makes a release build: the package identity becomes `FM-1_918`
-and the version string `v1.8.1`; the package is `build/felucca-1.8.1.fwsc`, and
-`build/release-1.8.1/` holds what a release ships: the package, the app
-(`felucca-1.8.1-app.bin`), `SHA256SUMS`, the sample attribution, `LICENSE`, `LICENSING.md` and
-`LICENSES/` (the package contains Apache-2.0 SDK files, so the licence texts travel with it).
+For AutoJam v1.2.0 use the plain `./build.sh` command above. It produces the device identity `FM-1_736`. The pinned BSP and engines can be checked out unmodified. AutoJam's MPL-2.0 input driver overlay in `firmware/hal/fm1_input.h` synchronizes the LED envelope to the transport clock.
 
 Build options (environment, `0` or `1`; defaults in `firmware/src/felucca.c`, `core.h` and `icons.c`):
 
@@ -138,15 +134,16 @@ does the same for the cost files.
 
 ## Install
 
-Use the web installer in Chrome or Edge:
-<https://hugelton.github.io/Felucca/webapp/installer/>. It installs the released package.
+Download **AutoJam-FM1_736.fwsc** from the [AutoJam v1.2.0 release](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.2.0). On a device already running AutoJam with its USB updater, stop playback and save the session, connect by USB, then run the following commands from the source directory. Give the installer the path to the downloaded file. After the reboot, the last command should report `FM-1_736 [running]`.
 
-From the command line (needs `pip3 install mido python-rtmidi`):
+```sh
+python3 -m pip install mido python-rtmidi
+python3 tools/fm1_install.py --info
+python3 tools/fm1_install.py /path/to/AutoJam-FM1_736.fwsc
+python3 tools/fm1_install.py --info
+```
 
-```
-python3 tools/fm1_install.py build/AutoJam-FM1.fwsc
-python3 tools/fm1_install.py --info          # identity of the connected FM-1
-```
+For a locally built package use `build/AutoJam-FM1.fwsc`. For a stock device or another custom firmware, follow that firmware's migration instructions first.
 
 Or, to install your own build from the web installer, make a local copy of the site and open it from `localhost`
 (Web MIDI needs a secure context):

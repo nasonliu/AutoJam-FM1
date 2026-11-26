@@ -35,6 +35,7 @@
  * State: 8 lanes per part in the part's engine memory (engines.c eng_mem; drum_kit_of: the parameters, coefficients, voice and metal
  * source of each lane). */
 #include "drum_voice.c"
+#include "sloop_drum.c"
 
 /* 1.5.6 (Discussion #216): DEEP TIGHT PERC (9..11), kits put together from the five's pieces (drum_voice.c DV_KIT),
  * appended. Firmware before 1.5.6 clamps 9..11 to 8 (77) when it loads them (param_fit) */
@@ -59,7 +60,8 @@ typedef struct {
     uint8_t owner;               /* the voice playing the lane: index + 1, 0 = none */
     uint8_t role;                /* the drum struck (DVT_*) */
     int8_t st;                   /* its semitones from the designed pitch (the GM map) */
-    uint8_t pad;
+    uint8_t sloop;
+    dsv_t synth;
 } drum_lane_t;
 
 ENG_MEM_FITS("DRUM", sizeof(drum_lane_t) * DV_NLANE);
@@ -70,7 +72,7 @@ ENG_MEM_FITS("DRUM", sizeof(drum_lane_t) * DV_NLANE);
 static uint8_t drum_mute[NPART];
 
 /* 1..3 named as the kit they play: aliases, never shown or offered (EDITOR_PROTOCOL.md: retired values) */
-static const char *const N_DRUM_KIT[] = {"STD", "66", "10", "77", "80", "10", "66", "55", "77", "DEEP", "TIGHT", "PERC"};
+static const char *const N_DRUM_KIT[] = {"STD", "66", "10", "77", "80", "10", "66", "55", "77", "DEEP", "TIGHT", "PERC", DS_KIT_NAME_LIST};
 static const char *const N_DRUM_KICK[] = {"PUNCH", "ROUND"};
 
 /* General MIDI notes 35..81 -> the drum (DVT_*; DVT_PUNCH: the kick KICK picks) and semitones from its
@@ -227,6 +229,7 @@ static void drum_note_on(track_t *t, voice_t *v)
         L->key.type = 0xFF;
         L->role = (uint8_t)role;
     }
+    L->sloop = t->p[P_E0] >= DK_COUNT && t->p[P_E0] < DK_COUNT + (int)DS_NKITS;
     L->st = (int8_t)st;
     L->owner = (uint8_t)(i + 1u);                        /* (its last voice, if another, ends: drum_amp) */
     v->s[0] = (int32_t)lane;
@@ -234,7 +237,12 @@ static void drum_note_on(track_t *t, voice_t *v)
     v->env = 1 << 24;                                    /* the ADSR held at full from here, not from drum_amp:
                                                           * a key-off before the first block (zero-length MIDI
                                                           * notes) would end a fresh voice at env 0 in env_tick */
-    dv_trigger(&L->v);
+    if (L->sloop) {
+        const dkit_t *kit = &DS_KITS[t->p[P_E0] - DK_COUNT];
+        ds_on(&L->synth, kit->s, kit->crush, v->note, v->vel, (t->p[P_E1]-64)*3, t->p[P_E3]/16);
+        L->synth.gain = 32767; /* voice_amp already scales the hit by velocity */
+    } else dv_trigger(&L->v);
+    if (lane == DV_HATC && K[DV_HATO].sloop) K[DV_HATO].owner = 0;
     if (lane == DV_HATC && K[DV_HATO].v.live)            /* a closed hat chokes the open one */
         dv_choke(&K[DV_HATO].v);
 }
@@ -247,7 +255,7 @@ static int32_t drum_amp(track_t *t, voice_t *v, int32_t adsr)
     (void)adsr;
     if (!v->active)                                      /* (taken for another part: env_tick ended it) */
         return 0;
-    if (!L || (!L->v.live && !L->v.trig)) {
+    if (!L || (L->sloop ? !ds_alive(&L->synth) : (!L->v.live && !L->v.trig))) {
         v->active = v->gate = 0;
         v->stage = 0;
         v->env = 0;
@@ -277,6 +285,12 @@ static void drum_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const 
     }
     if (n > CTL)
         n = CTL;
+    if (L->sloop) {
+        ds_render(&L->synth, y, n);
+        if (!(drum_mute[t-trk] & (1u << v->s[0])))
+            for (i = 0; i < n; i++) out[i] += voice_amp(y[i], m, i);
+        return;
+    }
     r = L->role;
     dv_default(&k, r);                                   /* the knobs move every lane from its design (64) */
     k.decay = (uint8_t)clamp(k.decay + p[P_E3] - 64, 0, 127);
@@ -328,7 +342,7 @@ static const engine_t ENG_DRUM = {
     .name = "DRUM",
     .page_title = {"KIT", "HIT"},
     .edit = {
-        {"KIT", F_ENUM, 0, DK_COUNT - 1, DK_STD, N_DRUM_KIT, 0},
+        {"KIT", F_ENUM, 0, DK_COUNT + DS_NKITS - 1, DK_STD, N_DRUM_KIT, 0},
         {"TUNE", F_PCT, 0, 127, 64, 0, 0},
         {"TONE", F_PCT, 0, 127, 64, 0, 0},
         {"DECY", F_PCT, 0, 127, 64, 0, 0},
