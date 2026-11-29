@@ -1,4 +1,6 @@
 #include "../firmware/autojam/engine.h"
+#include "../firmware/autojam/Jam.h"
+#include <initializer_list>
 #include <cassert>
 #include <cstring>
 #include <cstdio>
@@ -52,7 +54,75 @@ static void checkVariationThresholds(){
         }
     }
 }
+// Exercise the public bar/beat path with one- and two-bar player motifs.
+static void checkMotifChains(){
+    using namespace groove;
+    const uint8_t motif[8][4]={{0,60,96,5},{3,62,78,7},{7,64,84,8},
+        {10,67,90,4},{14,65,80,4},{18,67,86,8},{24,69,88,8},{29,67,82,6}};
+    unsigned rhythms[8]={};
+    for(unsigned count: {1u,5u,8u}){
+        for(int mode=0;mode<2;++mode)for(unsigned seed=1;seed<=32;++seed){
+            Jam jam;jam.seed(seed);jam.setMode(mode!=0);jam.setStyle(Pop);
+            if(!mode) jam.selectChord(CMaj7);
+            assert(jam.importMotif(motif,count));jam.start();
+            for(int bar=0;bar<8;++bar){
+                jam.beginBar();unsigned mask=0;int last=-1;
+                for(int step=0;step<16;++step){
+                    auto h=jam.beat(step).lead;
+                    if(!h.velocity)continue;
+                    assert(h.note>=59 && h.note<=84 && h.gate);
+                    mask|=1u<<step;last=h.note;
+                    if(bar>1)assert(step*4+h.gate<=64);
+                }
+                if(bar==0 || (count==8 && bar==1)){
+                    unsigned expected=0;
+                    for(unsigned i=0;i<count;++i)if(motif[i][0]/16==bar)expected|=1u<<(motif[i][0]%16);
+                    assert(mask==expected);
+                }
+                if(bar%4==3){assert(last>=0);assert(jamChord(jam.status().chord).contains(last));}
+                if(count==5 && mode && bar==2)rhythms[seed%8]|=mask;
+            }
+            uint8_t saved[8][4];assert(jam.exportMotif(saved)==count && !memcmp(saved,motif,count*4));
+        }
+    }
+    unsigned combined=0;for(unsigned mask:rhythms)combined|=mask;
+    assert(combined & (1u<<1 | 1u<<6 | 1u<<9));
+}
+static void checkConsonantReplies(){
+    using namespace groove;
+    const uint8_t input[8][4]={{0,60,96,5},{3,61,78,7},{7,67,84,8},{12,73,90,4}};
+    for(int style=0;style<jamStyleCount;++style)for(int prog=0;prog<6;++prog){
+        Jam jam;jam.setStyle(style);jam.setProgression(prog);jam.seed(71);
+        assert(jam.importMotif(input,4));jam.start();
+        int doubled=0, previousLast=-1, previousRoot=-1;
+        for(int bar=0;bar<16;++bar){
+            jam.beginBar();const auto& chord=jamChord(jam.status().chord);
+            int last=-1;
+            for(int s=0;s<16;++s){
+                auto b=jam.beat(s);if(!b.lead.velocity) continue;
+                if(bar){
+                    assert(chord.contains(b.lead.note));
+                    for(auto h:b.leadChord)if(h.velocity){
+                        int d=(b.lead.note-h.note+120)%12;
+                        assert(d==0 || d==3 || d==4 || d==5 || d==7 || d==8 || d==9);
+                        if(h.note<b.lead.note && h.gate==b.lead.gate) ++doubled;
+                    }
+                    if(last<0 && bar%4==0 && previousRoot>=0){
+                        assert(b.lead.note%12==chord.root);
+                        if((chord.root-previousRoot+12)%12==5 && previousLast%12==(previousRoot+4)%12)
+                            assert((b.lead.note-previousLast+24)%12==1);
+                    }
+                }
+                last=b.lead.note;
+            }
+            assert(last>=0);previousLast=last;previousRoot=chord.root;
+        }
+        assert(doubled>0);
+    }
+}
 int main() {
+    checkConsonantReplies();
+    checkMotifChains();
     checkArrangements();
     checkVariationThresholds();
     for(int style=0;style<14;style++) {

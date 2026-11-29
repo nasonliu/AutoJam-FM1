@@ -6,7 +6,7 @@ enum { LEAD, BASS, CHORD, KIT };
 static struct {
     int tempo,variation,density,level,style,key,scale,progression,oct,tone,automatic,smart;
 } knobs={110,100,100,94,9,12,0,0,0,0,1,0};
-static struct { uint8_t pitch,start,length,tag; } bars[2][32];
+static struct { uint8_t pitch,start,length,tag; } bars[2][48];
 static uint8_t count[2], stage,playing,recording,finishing,waiting,step,config_page;
 static uint8_t keys_down[27], lead_note;
 static uint32_t old_buttons,old_keys,next_ms,cell_ms,last_step,record_start,record_cell;
@@ -18,7 +18,7 @@ static uint32_t rand_state=210731;
 static void tell(const char *s){str_cpy(notice,s,sizeof notice);notice_until=fm1_ms+1300;}
 static void config_apply(void){song.g[G_BPM]=knobs.tempo;aj_config(knobs.style,knobs.key,knobs.scale,knobs.progression,knobs.automatic,knobs.variation);}
 static int button(uint32_t mask,int b){return (mask >> panel.btn[b]) & 1;}
-enum {VIEW_PHRASE,VIEW_STAGE,VIEW_TRACKS,VIEW_DRUMS,VIEW_COUNT};
+enum {VIEW_PHRASE,VIEW_STAGE,VIEW_TRACKS,VIEW_DRUMS,VIEW_MOON,VIEW_COUNT};
 static struct {
     uint16_t pattern[4][16];
     uint8_t bank, pad, kit, tune, decay, bass, chord, drums;
@@ -50,7 +50,7 @@ static void set_track(int t){
     if(t==KIT){apply_kit();return;}
     track_patch[t]=sound_choice(choices[applied_style][t],band_styles[applied_style].sounds[t]);
     load_sound(t,track_patch[t]);
-    if(t==CHORD)trk[t].p[P_VOICE]=V_POLY;
+    if(t==CHORD || t==LEAD)trk[t].p[P_VOICE]=V_POLY;
     if(!choices[applied_style][t] && t==CHORD && (applied_style==1 || applied_style==3))
         trk[t].p[P_REL]=clamp(trk[t].p[P_REL],0,25);
     if(t==BASS && track_patch[t].engine==12 && !choices[applied_style][BASS]){
@@ -93,12 +93,17 @@ static unsigned weight(int cell){
 static unsigned duration(int cell,unsigned base){
     return (base*weight(cell)+50)/100;
 }
-static struct {uint8_t pitch,track;uint32_t end;} gates[5];
+enum { FIRST_LEAD_CHORD=5, GATE_COUNT=7 };
+static struct {uint8_t pitch,track;uint32_t end;} gates[GATE_COUNT];
 static void release_lane(int lane) {
     if(!gates[lane].end) return;
     sound(gates[lane].track,gates[lane].pitch,0);
     gates[lane].end=0;
     if(!lane) lead_note=0;
+}
+static void release_lead(void){
+    release_lane(0);
+    for(int lane=FIRST_LEAD_CHORD;lane<GATE_COUNT;++lane)release_lane(lane);
 }
 static void hit(int lane,int track,aj_hit h,uint32_t now) {
     if(!h.velocity) return;
@@ -113,21 +118,31 @@ static void hit(int lane,int track,aj_hit h,uint32_t now) {
     if(!lane) lead_note=h.note;
 }
 static void trace(int row,int pitch,int pos,int len,int tag) {
-    if(pos>=32 || count[row]>=32) return;
+    if(pos>=32 || count[row]>=NELEM(bars[row])) return;
     int i=count[row]++;
     bars[row][i].pitch=pitch;bars[row][i].start=pos;
     bars[row][i].length=clamp(len,1,32-pos);bars[row][i].tag=tag;
+}
+static uint8_t moon_path[6],moon_count;
+static void moon_note(int midi){
+    uint8_t pc=midi%12;
+    if(moon_count && moon_path[moon_count-1]==pc)return;
+    if(moon_count==NELEM(moon_path)){
+        for(int i=1;i<moon_count;i++)moon_path[i-1]=moon_path[i];
+        --moon_count;
+    }
+    moon_path[moon_count++]=pc;
 }
 static void finish_record(uint32_t now) {
     aj_record(now); recording=finishing=0; waiting=1;
 }
 static void transport(uint32_t now){
-    playing=!playing;
+    moon_count=0;playing=!playing;
     if(playing)timed_steps=latest_dispatch=late_steps=0;
     aj_transport(playing,now);
     step=15;clock_remainder=0;next_ms=now;bar_number=0;
     if(!playing){
-        for(int i=0;i<5;i++)release_lane(i);
+        for(int i=0;i<GATE_COUNT;i++)release_lane(i);
         recording=finishing=waiting=0;
     }
 }
@@ -158,7 +173,7 @@ static void key_event(int k,int on,uint32_t now,uint32_t buttons) {
             while(degree){do {n+=dir;} while(n>0 && n<127 && !aj_cell_key(n)); degree-=dir;}
         }
         n=clamp(n,1,127);keys_down[k]=n;
-        sound(LEAD,n,104);
+        sound(LEAD,n,104);moon_note(n);
         if(recording && !finishing) {
             if(!count[0]){record_start=now;record_cell=cell_ms;}
             int pos=(now-record_start+record_cell/2)/record_cell;
@@ -208,7 +223,14 @@ static void advance(uint32_t now){
     rand_state=rand_state*1664525u+1013904223u;
     if(!recording && !waiting && beat.lead.velocity &&
        (!(step%4) || (int)(rand_state>>24)*100/256<knobs.density)){
-        hit(0,LEAD,beat.lead,now);trace(1,beat.lead.note,step,(beat.lead.gate+3)/4,0);
+        release_lead(); // Release the whole old voicing before retriggering common tones.
+        hit(0,LEAD,beat.lead,now);moon_note(beat.lead.note);trace(1,beat.lead.note,step,(beat.lead.gate+3)/4,0);
+        for(int i=0;i<2;i++){
+            aj_hit h=beat.leadChord[i];
+            if(!h.velocity)continue;
+            hit(FIRST_LEAD_CHORD+i,LEAD,h,now);
+            trace(1,h.note,step,(h.gate+3)/4,0);
+        }
     }
 }
 // Slot D is written only by SAVE. Existing Felucca projects require a second press.
@@ -278,10 +300,11 @@ static void jam_poll(void) {
     if(button(pressed,B_PLAY))transport(now);
     if(button(pressed,B_REC) || jam_remote_rec){
         jam_remote_rec=0;
-        stage=config_page=0;
+        if(stage!=VIEW_MOON)stage=VIEW_PHRASE;
+        config_page=0;
         if(!playing)transport(now);
         if(recording){finishing=1;}
-        else{release_lane(0);aj_record(now);count[0]=0;recording=1;waiting=0;}
+        else{release_lead();aj_record(now);count[0]=0;recording=1;waiting=0;}
     }
     if(button(pressed,B_HOME)){if(config_page)config_page=0;else stage=(stage+1)%VIEW_COUNT;}
     if(button(pressed,B_GLO))config_page=!config_page;
@@ -327,7 +350,7 @@ static void jam_poll(void) {
         }
     }
     cell_ms=(15000+knobs.tempo/2)/knobs.tempo;
-    for(int i=0;i<5;i++)if(gates[i].end && (int32_t)(now-gates[i].end)>=0)release_lane(i);
+    for(int i=0;i<GATE_COUNT;i++)if(gates[i].end && (int32_t)(now-gates[i].end)>=0)release_lane(i);
     if(playing && (int32_t)(now-next_ms)>=0){
         advance(now);
         uint32_t lag=fm1_ms-next_ms;
@@ -407,9 +430,15 @@ static void jam_lights(uint32_t now,uint32_t keys,uint32_t buttons){
     led_put(lit,panel.btn[B_GLO],config_page);
     int drums=stage==VIEW_DRUMS && !config_page;
     led_put(lit,panel.btn[B_EDIT],drums && drum_page_edit);
+    uint32_t replyKeys=0;
+    for(int lane=0;lane<GATE_COUNT;lane++){
+        if(!gates[lane].end || gates[lane].track!=LEAD)continue;
+        int k=gates[lane].pitch-53-12*knobs.oct;
+        if(k>=0 && k<27)replyKeys|=1u<<k;
+    }
     for(int k=0;k<27;k++){
         int id=14+k,white=!key_black(k),slot=key_place(k);
-        led_put(lit,id,(keys>>k&1) || (lead_note && lead_note==53+k+12*knobs.oct));
+        led_put(lit,id,((keys|replyKeys)>>k)&1);
         if(!white)continue;
         if(button(buttons,B_SCL))led_put(mid,id,slot<8);
         else if(drums && drum_page_edit){
@@ -481,6 +510,7 @@ static void draw_knobs(int style,uint32_t now,uint32_t buttons){
         cv_text(x+3,99,text_w(&AF_M,label)<=54?&AF_M:&AF_S,label,fg);
     }
 }
+#include "moon.inc"
 static void jam_draw(void){
     // One half per pass. The panel DMA owns cv_px until the transfer completes.
     static uint32_t last;
@@ -491,10 +521,16 @@ static void jam_draw(void){
     if(now-last<35 || !jam_display_ready(now-last))return;
     if(playing && (int32_t)(next_ms-now)<8)return;
     last=now;
+    if(stage==VIEW_MOON && !config_page && !button(buttons,B_SCL)){
+        static uint8_t fresh;
+        if(!bottom || !fresh) moon_sample(now);
+        fresh=1;moon_draw(bottom);
+        bottom=!bottom;return;
+    }
     if(!bottom){
         char chord[20],next[20],scale[24],val[12];aj_names(chord,next,scale);
         cv_begin(240,120,AJ_BG);
-        static const char *views[]={"PHRASE","STAGE","TRACKS","DRUMS"};
+        static const char *views[]={"PHRASE","STAGE","TRACKS","DRUMS","MOON JAM"};
         const char *page=button(buttons,B_SCL)?"CHORD MAP":config_page?"SETTINGS":views[stage];
         int theme=knobs.style;
         cv_text(5,0,&AF_M,page,AJ_FG);

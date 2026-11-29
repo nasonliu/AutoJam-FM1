@@ -393,6 +393,7 @@ int Jam::random(int range) {
 }
 void Jam::start() {
   status_.active = true;
+  arrivalClass_=-1; arrangedReply_=false;
   memset(drumInput_,0,sizeof drumInput_);
   memset(drumTheme_,0,sizeof drumTheme_);
   memset(drumReply_,0,sizeof drumReply_);
@@ -1176,6 +1177,8 @@ void Jam::developPhrasePitches(bool statement) {
   ++loopAnswerBar_;
 }
 
+#include "motif_chains.inc"
+
 void Jam::beginBar() {
   const int previousChord = status_.chord;
   if (firstBar_ || status_.pendingStyle>=0) arrangementBar_=0;
@@ -1263,7 +1266,13 @@ void Jam::beginBar() {
   const auto& tail=motif_[status_.motifNotes?status_.motifNotes-1:0];
   const bool secondBar=tail.step>=16 || tail.step+(tail.gate+3)/4>16;
   if(newMotif_) statementBarsLeft_=secondBar?2:1;
-  const bool statement=recordedAuto && statementBarsLeft_>0;
+  const bool statement=status_.userMotif && statementBarsLeft_>0;
+  const bool ready=!status_.waitingChord && !status_.loopInput && !status_.capturing;
+  const int phase=melodyBar_;
+  bool chain=false;
+  const MotifNote* source=motif_;
+  int count=status_.motifNotes;
+  int period=secondBar?32:16;
   if (!status_.automatic && (status_.waitingChord || (!status_.userMotif && !hasDrumTheme))) {
     for (auto& event : lead_) event = {};
   } else if (!status_.userMotif) {
@@ -1272,9 +1281,27 @@ void Jam::beginBar() {
       phrasesSinceTheme_ = 0;
     }
     developAutomaticMelody(melodyBar_);
-  } else if (recordedAuto) {
+    if (!phase || !styleTheme_.count) {
+      styleTheme_.count=0;
+      for(int step=0;step<16 && styleTheme_.count<maxMotifNotes;++step){
+        const auto& h=lead_[step];
+        if(h.velocity) styleTheme_.notes[styleTheme_.count++]={uint8_t(step),h.note,h.velocity,h.gate};
+      }
+      seedChains(styleTheme_.notes,styleTheme_.count,16);
+    } else if(ready && variation && styleTheme_.count) {
+      source=styleTheme_.notes; count=styleTheme_.count; period=16; chain=true;
+    }
+  } else if (ready && !statement && variation && count) {
+    chain=true;
+  } else if (recordedAuto || statement) {
     voiceRecordedBar(secondBar?melodyBar_%2:0);
-    if(statementBarsLeft_ && !status_.capturing) --statementBarsLeft_;
+    if(statement && ready) {
+      --statementBarsLeft_;
+      if(!statementBarsLeft_) {
+        seedChains(source,count,period);
+        for(const auto& h:lead_) if(h.velocity) lastLead_=h.note;
+      }
+    }
   } else if (!status_.automatic && motifFromLoop_ && motif_[status_.motifNotes-1].step<16) {
     if ((melodyBar_ != 0 && previousChord == status_.chord) || !continueLoop()) {
       developLoop(melodyBar_);
@@ -1287,6 +1314,7 @@ void Jam::beginBar() {
   status_.replyCells = 0;
   status_.replySustain = 0;
   int end = status_.loopInput || status_.capturing ? 0 : replyCarry_;
+  if(chain) chainRhythm(source,count,period,phase,end);
   // Resume the new phrase on release if its first attack fell inside the tie.
   if (end>0 && end<16 && !lead_[end].velocity) {
     for (int i=end-1; i>=0; --i) {
@@ -1301,7 +1329,18 @@ void Jam::beginBar() {
   for (int step = 0; step < end && step < 16; ++step) lead_[step]={};
   if(!statement) answerDrumRhythm(end);
   if(newMotif_) loopAnswerBar_=0;
-  developPhrasePitches(statement || (variation < 100 && random(100) >= variation));
+  arrangedReply_=chain;
+  if(statement || !ready || !variation) arrivalClass_=-1;
+  if(chain) chainPitches(source,count,phase);
+  else developPhrasePitches(statement || (variation < 100 && random(100) >= variation));
+  if(!chain && !statement && ready && arrivalClass_>=0){
+    for(auto& h:lead_) if(h.velocity){
+      if(jamChord(status_.chord).contains(arrivalClass_))
+        h.note=closestPitch(h.note,arrivalClass_,59,84);
+      break;
+    }
+    arrivalClass_=-1;
+  }
   for (int step = 0; step < 16; ++step) {
     if (lead_[step].velocity) {
       status_.replyCells |= 1u << step;
@@ -1573,10 +1612,13 @@ JamBeat Jam::finishBeat(int step, JamBeat result) const {
     const uint8_t velocity=on(drumTheme_[t],step)?(t==2?76:98):(t==2?52:68);
     if(result.drums[t].velocity<velocity) result.drums[t]={drumNotes[t],velocity,1};
   }
+  if(arrangedReply_ && !status_.loopInput && !status_.capturing) voiceReply(step,result);
   if (result.bass.velocity) {
     result.bass.note=jamPitch(status_,result.bass.note+12);
   }
   if (result.lead.velocity) result.lead.note=jamPitch(status_,result.lead.note);
+  for (auto& note:result.leadChord)
+    if (note.velocity) note.note=jamPitch(status_,note.note);
   for (auto& note:result.harmony)
     if (note.velocity) note.note=jamPitch(status_,note.note);
   return result;

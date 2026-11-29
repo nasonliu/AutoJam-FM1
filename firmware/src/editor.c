@@ -424,6 +424,7 @@ static int ed_args_ok(uint32_t cmd, const uint8_t *a, uint32_t n)
     }
 }
 
+static void moon_report(const uint8_t *args,unsigned n);
 static void jam_report(void);
 static void jam_timing_report(const uint8_t *args, unsigned n);
 static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0 and F7 */
@@ -435,6 +436,7 @@ static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0
     uint32_t na = n - 4u;
     int16_t *vp;
     const param_desc_t *d;
+    if(cmd==113 && na<=1){ed_begin(cmd);moon_report(a,na);ed_send();return;}
     if(cmd==111 && !na){ed_begin(cmd);jam_report();ed_send();return;}
     if(cmd==112 && na<=2){ed_begin(cmd);jam_timing_report(a,na);ed_send();return;}
     if (!ed_args_ok(cmd, a, na))

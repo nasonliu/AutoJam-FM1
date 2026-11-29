@@ -31,8 +31,52 @@ static int peak_after(int track,int note){
     sound(track,note,0);
     return peak;
 }
+static void check_lead_chords(void){
+    const uint8_t motif[8][4]={{0,60,96,8},{3,62,88,7},{7,64,96,8},{10,67,90,6},{14,65,83,5}};
+    knobs.style=9;config_apply();apply_band();
+    assert(trk[LEAD].p[P_VOICE]==V_POLY && aj_import(motif,5));
+    for(int t=0;t<4;t++)trk[t].p[P_MUTE]=t!=LEAD;
+    transport(fm1_ms);
+    int largest=0;
+    for(int cell=0;cell<128;cell++){
+        fm1_ms=next_ms;jam_poll();
+        if(!gates[FIRST_LEAD_CHORD].end)continue;
+        int sounding=0;
+        for(int k=0;k<NVOICE;k++){
+            const voice_t* v=&trk[LEAD].v[k];
+            if(v->active && v->gate)sounding++;
+        }
+        if(sounding>largest)largest=sounding;
+        assert(gates[0].end && gates[FIRST_LEAD_CHORD].track==LEAD);
+        assert(gates[0].pitch!=gates[FIRST_LEAD_CHORD].pitch);
+    }
+    assert(largest>=3);
+    transport(fm1_ms);
+    for(int i=0;i<GATE_COUNT;i++)assert(!gates[i].end);
+    aj_init();jam_boot();
+}
+static void check_moon_page(void){
+    stage=VIEW_PHRASE;
+    for(int i=0;i<4;i++){
+        fm1_in.buttons=1u<<panel.btn[B_HOME];jam_poll();
+        fm1_in.buttons=0;jam_poll();
+    }
+    assert(stage==VIEW_MOON);
+    for(int k=7;k<=14;k+=(k==7?4:3))key_event(k,1,fm1_ms,0);
+    moon_sample(fm1_ms);
+    assert(moon.manual==((1<<0)|(1<<4)|(1<<7)));
+    for(int k=7;k<=14;k+=(k==7?4:3))key_event(k,0,fm1_ms,0);
+    moon_sample(fm1_ms);assert(!moon.manual);
+    knobs.style=9;knobs.key=2;config_apply();apply_band();transport(fm1_ms);
+    const int roots[]={2,9,11,7};
+    for(int bar=0;bar<4;bar++)for(int tick=0;tick<16;tick++){
+        fm1_ms=next_ms;jam_poll();moon_sample(fm1_ms);
+        assert(moon.root==roots[bar] && moon.slot==bar);
+    }
+    transport(fm1_ms);knobs.key=12;config_apply();stage=VIEW_PHRASE;
+}
 int main(void){
-    host_tracks_init();panel_init();jam_boot();
+    host_tracks_init();panel_init();jam_boot();check_lead_chords();check_moon_page();
     for(int t=0;t<4;t++)trk[t].p[P_MUTE]=t!=LEAD;
     // Over four bars the integer scheduler must retain the tempo at both swing rates
     // and every panel BPM. The DSP delay uses that same quarter-note clock.

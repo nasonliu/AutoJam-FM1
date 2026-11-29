@@ -37,7 +37,7 @@ struct JamHit {
   uint8_t note = 0, velocity = 0, gate = 0; // gate in quarters of a sixteenth note
 };
 struct JamBeat {
-  JamHit drums[3], bass, harmony[3], lead;
+  JamHit drums[3], bass, harmony[3], lead, leadChord[2];
 };
 
 const JamChord& jamChord(int id);
@@ -55,6 +55,7 @@ int jamStringNote(int chord, int string);
 
 class Jam {
  public:
+  int circleChords(char labels[4][20], int& slot, int& root) const;
   unsigned exportMotif(uint8_t out[8][4]) const;
   bool importMotif(const uint8_t in[8][4],unsigned count);
   uint8_t variation = 100;
@@ -117,6 +118,14 @@ class Jam {
   uint8_t voicing_[3]{};
   JamHit lead_[16]{};
   int random(int range);
+  PlayedBar styleTheme_{};
+  bool arrangedReply_=false;
+  int arrivalClass_=-1, replyLast_=-1;
+  void voiceReply(int step,JamBeat& beat) const;
+  int previousGap_=0, previousInterval_=0, olderInterval_=0, intervalDepth_=0;
+  void seedChains(const MotifNote* source, int count, int period);
+  void chainRhythm(const MotifNote* source, int count, int period, int phase, int carry);
+  void chainPitches(const MotifNote* source, int count, int phase);
   void generateMotif();
   int melodyTarget(int target, bool guides = false) const;
   void updateTracks();

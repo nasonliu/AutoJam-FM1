@@ -4,7 +4,17 @@
 
 把 M-VAVE FM-1 变成一支可以跟你接句的小乐队。按 **PLAY** 就有主奏、贝斯、和声和鼓。按 **REC** 弹几个音，再按一次，乐队会记住你的停顿和长短，在接下来的和弦上回答。整套生成与合成都在琴内运行。
 
-**[下载 v1.3.1 固件（FM-1_738）](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) · [中文操作指南](AUTOJAM.zh-CN.md) · [构建与 USB 安装](BUILDING.zh-CN.md)**
+**[下载 v1.4.0 固件（FM-1_742）](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) · [中文操作指南](AUTOJAM.zh-CN.md) · [构建与 USB 安装](BUILDING.zh-CN.md)**
+
+## 月兔五度圈 · Moon Jam
+
+![月兔五度圈动画：星星跳向和弦根音，粉点显示旋律与和弦应答](docs/media/FM1-742-moon.gif)
+
+1. **打开五度圈。** 从 **PHRASE** 页连按四次 **HOME**，按 **PLAY** 开始伴奏。月兔随节拍起伏，底部的小格标出当前和弦在进行中的位置。
+2. **看和弦怎么走。** 金圈标出当前和弦的根音。根音变化时，星星跳到新的位置。圈上相邻的音相隔五度，底部的长和弦进行每四格翻一页。
+3. **看乐队怎么接你的乐句。** 在五度圈上按 **REC**、弹一句，再按 **REC**。粉点跟随你弹下的键和主奏实际发出的音，连线留下最近六个音级的轨迹。想看和弦应答，可以先在演奏页选 **Pop**，把 **K2（Variation）** 调到 **100**。主奏同时弹出两个或三个音时，对应的粉点会一起亮。
+
+[听 742 真机录音](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.4.0/FM1-742-moon-live.m4a) · [完整操作指南](AUTOJAM.zh-CN.md)
 
 ## 738 试听
 
@@ -36,7 +46,7 @@ FM-1_737 将每种风格的进行扩展到 P1–P6。SELECT 或 ARP 可换进行
 
 ### 演奏与鼓机
 
-FM-1_737 支持 125 个旋律预置和 41 套鼓。转 ALGORITHM 选 14 种编配。Swing 用摇摆时值和叮叮镲，蓝草用短促的反拍和声，8-bit 用芯片音色，Synthwave 用合成低音。轨道页转 SELECT 选轨，再用 PRESETS 修改当前风格的配器，AUTO 恢复该轨默认。HOME 依次切换乐句、舞台、六行轨道和鼓机。舞台键盘手、贝斯手、和声键盘和鼓手的动作由实际起音驱动。
+FM-1_737 支持 125 个旋律预置和 41 套鼓。转 ALGORITHM 选 14 种编配。Swing 用摇摆时值和叮叮镲，蓝草用短促的反拍和声，8-bit 用芯片音色，Synthwave 用合成低音。轨道页转 SELECT 选轨，再用 PRESETS 修改当前风格的配器，AUTO 恢复该轨默认。HOME 依次切换乐句、舞台、六行轨道、鼓机和月兔五度圈。舞台键盘手、贝斯手、和声键盘和鼓手的动作由实际起音驱动。
 
 ![七个界面与鼓机调音旋钮放大提示](docs/media/FM1-736-panels.png)
 
@@ -46,6 +56,6 @@ FM-1_737 支持 125 个旋律预置和 41 套鼓。转 ALGORITHM 选 14 种编�
 
 本项目将小吉他 [AutoJam](https://github.com/nasonliu/AutoJam) 的动机引擎移植到 [Felucca](https://github.com/hugelton/Felucca) 的 FM-1 音频与硬件底座上。鼓机的白键打击和演奏反馈交互参考了 [sloop-fm1](https://github.com/isod89/sloop-fm1)。归属及许可证见 [CREDITS](CREDITS.zh-CN.md)、[LICENSING](LICENSING.zh-CN.md) 和 [动机引擎许可证](firmware/autojam/LICENSE)。
 
-递归克隆以取得固定版本的 BSP 和音源。构建依赖见 [BUILDING](BUILDING.zh-CN.md)。按文档配置 SDK 和工具链后运行 `./build.sh`，输出 `build/AutoJam-FM1.fwsc`（设备识别码 FM-1_738）。
+递归克隆以取得固定版本的 BSP 和音源。构建依赖见 [BUILDING](BUILDING.zh-CN.md)。按文档配置 SDK 和工具链后运行 `./build.sh`，输出 `build/AutoJam-FM1.fwsc`（设备识别码 FM-1_742）。
 
-在一台 FM-1 上以 110 BPM 录制全部 14 种风格，每种至少 16 小节。共 3,612 步，最大调度延迟 2 ms。音频缓冲超时和 USB 丢包均为 0，累计 31 次声部提前释放。[逐风格真机数据](docs/FM1-738-timing.csv)
+738 的节奏测试在一台 FM-1 上以 110 BPM 录制全部 14 种风格，每种至少 16 小节。共 3,612 步，最大调度延迟 2 ms。音频缓冲超时和 USB 丢包均为 0，累计 31 次声部提前释放。[逐风格真机数据](docs/FM1-738-timing.csv)

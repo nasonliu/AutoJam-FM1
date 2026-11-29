@@ -1,0 +1,11 @@
+{
+  "what": "Play a phrase and hear a four-track band answer in one of 14 styles. Change each track's sound, build drum patterns and watch the notes and chord changes on Moon Jam's live circle of fifths.",
+  "author": "nasonliu",
+  "kinds": [
+    "groove"
+  ],
+  "cheat": "https://github.com/nasonliu/AutoJam-FM1/blob/main/AUTOJAM.en.md",
+  "image": "docs/media/FM1-742-card.png",
+  "color": "#FFCE65",
+  "sounds": "licensed: Versilian Studios VSCO-2 CE and VCSL samples and the Hügelton Sample Pack, CC0-1.0. Felucca and SLOOP presets and drum definitions, GPL-3.0-only. AutoJam demos were rendered or recorded from the firmware."
+}
