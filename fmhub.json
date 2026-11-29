@@ -7,5 +7,6 @@
   "cheat": "https://github.com/nasonliu/AutoJam-FM1/blob/main/AUTOJAM.en.md",
   "image": "docs/media/FM1-742-card.png",
   "color": "#FFCE65",
-  "sounds": "licensed: Versilian Studios VSCO-2 CE and VCSL samples and the Hügelton Sample Pack, CC0-1.0. Felucca and SLOOP presets and drum definitions, GPL-3.0-only. AutoJam demos were rendered or recorded from the firmware."
+  "sounds": "licensed: Versilian Studios VSCO-2 CE and VCSL samples and the Hügelton Sample Pack, CC0-1.0. Felucca and SLOOP presets and drum definitions, GPL-3.0-only. AutoJam demos were rendered or recorded from the firmware.",
+  "verify": "hub-b6000d34"
 }
