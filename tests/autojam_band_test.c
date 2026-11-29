@@ -77,10 +77,35 @@ static void check_moon_page(void){
 }
 int main(void){
     host_tracks_init();panel_init();jam_boot();check_lead_chords();check_moon_page();
+    // Exercise the physical encoder across the old end of the list.
+    knobs.style=13;config_apply();apply_band();
+    for(int style=14;style<=16;style++){
+        host_enc[panel.enc[EN_ALGO]]=panel.dir[EN_ALGO];jam_poll();
+        assert(knobs.style==style && applied_style==style);
+    }
+    trk[KIT].p[P_MUTE]=0;
+    for(int slice=0;slice<8;slice++) assert(peak_after(KIT,96+slice)>50);
+    host_enc[panel.enc[EN_ALGO]]=panel.dir[EN_ALGO];jam_poll();assert(applied_style==0);
+    // The acid line needs a held source note to glide into the target.
+    knobs.style=14;config_apply();apply_band();transport(fm1_ms);
+    trk[BASS].p[P_MUTE]=0;
+    for(int b=0;b<32;b++){int32_t samples[CTL*2];mix_block(samples,CTL);}
+    int ties=0,accents=0,ordinary=0;
+    for(int cell=0;cell<64;cell++){
+        fm1_ms=next_ms;jam_poll();
+        aj_beat beat;aj_step(step,&beat);
+        if(!beat.bass.velocity)continue;
+        if(beat.slide && trk[BASS].v[0].gstep>0)ties++;
+        if(trk[BASS].p[P_ED_FLT]==60)accents++;
+        if(trk[BASS].p[P_ED_FLT]==35)ordinary++;
+        int32_t samples[CTL*2];mix_block(samples,CTL);
+    }
+    assert(ties && accents && ordinary);
+    transport(fm1_ms);
     for(int t=0;t<4;t++)trk[t].p[P_MUTE]=t!=LEAD;
     // Over four bars the integer scheduler must retain the tempo at both swing rates
     // and every panel BPM. The DSP delay uses that same quarter-note clock.
-    for(int s=0;s<14;s++){
+    for(int s=0;s<(int)NELEM(band_styles);s++){
         knobs.style=s;config_apply();apply_band();
         for(int bpm=40;bpm<=220;bpm++){
             knobs.tempo=bpm;config_apply();
@@ -136,6 +161,14 @@ int main(void){
     legacy.motif.controls.style=4;legacy.motif.controls.tone=9;legacy.rhythm_data=rhythm;legacy.rhythm_data.kit=3;
     write_slot(&legacy,sizeof legacy);memset(choices,0,sizeof choices);jam_boot();
     assert(choices[4][LEAD]==9 && choices[4][KIT]==3 && choices[4][BASS]==0);
-    printf("%d melodic sounds, %d drum kits x 16 pads, 14 style recall and legacy import passed\n",sounds,KIT_CHOICES);
+    struct track_session previous={0};
+    previous.band=legacy;
+    previous.sounds[13][BASS]=29;
+    write_slot(&previous,OLD_TRACK_SESSION);memset(choices,0,sizeof choices);jam_boot();
+    assert(choices[13][BASS]==29 && choices[14][BASS]==0);
+    knobs.style=16;config_apply();apply_band();choices[16][KIT]=KIT_CHOICES;
+    save_session();memset(choices,0,sizeof choices);jam_boot();
+    assert(knobs.style==16 && choices[16][KIT]==KIT_CHOICES && choices[13][BASS]==29);
+    printf("%d melodic sounds, %d kits, 17 styles, slice and legacy save tests passed\n",sounds,KIT_CHOICES);
     return 0;
 }

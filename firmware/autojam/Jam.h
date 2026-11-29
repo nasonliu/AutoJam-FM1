@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 namespace groove {
-enum JamStyle : uint8_t { LoFi, JazzSwing, Ambient, Bluegrass, BossaNova, ChipTune, Synthwave, RnB, Rock, Pop, ChinesePent, Miyako, Americana, Blues, jamStyleCount };
+enum JamStyle : uint8_t { LoFi, JazzSwing, Ambient, Bluegrass, BossaNova, ChipTune, Synthwave, RnB, Rock, Pop, ChinesePent, Miyako, Americana, Blues, AcidHouse, Electro, Jungle, jamStyleCount };
 constexpr int jamDirectionCount = 8;
 constexpr int jamProgressionCount = 6;
 constexpr int autoJamInstrument = 127, autoJamKey = 12;
@@ -38,6 +38,7 @@ struct JamHit {
 };
 struct JamBeat {
   JamHit drums[3], bass, harmony[3], lead, leadChord[2];
+  uint8_t slide = 0, slice = 0; // slice is one-based; zero leaves the player idle
 };
 
 const JamChord& jamChord(int id);

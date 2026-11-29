@@ -56,7 +56,7 @@ During recording, the top row YOU draws the input, while the automatic response 
 
 In DRUM PADS, the white key lights show which drum parts are triggered. After entering EDIT for step editing, moderately lit white keys represent programmed steps; fully lit keys indicate the current playback step or a key being pressed.
 
-Press HOME to go to DRUM PADS and use the white keys to drum. K1 selects automatic drum kits or manually select 9 Felucca kits and 32 SLOOP kits, including 808, 909, BOOMBAP, JUNGLE, LATIN, CHIP, JAZZ; K2 selects the percussion part to edit; K3 selects one of four rhythms (A–D); K4 adjusts Decay, or hold ENV and turn K4 to adjust Pitch. Model drums will map certain percussion sounds to the same drum part.
+Press HOME to go to DRUM PADS and use the white keys to drum. Use K1 to select AUTO, BREAK 8, or one of the 9 Felucca and 32 SLOOP kits, including 808, 909, BOOMBAP, JUNGLE, LATIN, CHIP, JAZZ; K2 selects the percussion part to edit; K3 selects one of four rhythms (A–D); K4 adjusts Decay, or hold ENV and turn K4 to adjust Pitch. Model drums will map certain percussion sounds to the same drum part.
 
 Press EDIT to enter STEP EDIT. After selecting KICK, press the 1st, 5th, 9th, and 13th white keys (counting from the left) to get a kick on every beat; turn K2 to SNARE and press the 5th and 13th keys. Pressing the same cell again will deselect it. Patterns are overlaid on the drums of the current style; switching patterns during playback will wait for the bar line. Press SAVE while stopped to save the four pattern groups, motifs, and mix into slot D.
 
@@ -70,13 +70,13 @@ Turning K2 (Variation) on the Phrase or Stage pages also changes the accompanime
 
 ALGORITHM allows cycling through Lo-fi, Swing, Ambient, Bluegrass, Bossa Nova, 8-bit, Synthwave, R&B, Rock, Pop, Chinese Pentatonic, Miyako, Americana, and Blues. In GLO, K1 can select one of twelve tonics or follow the style; K2 can select Style Default, Natural Major/Minor, Harmonic Minor, Major/Minor Pentatonic, Dorian, Mixolydian, Lydian, Miyako, or Blues. For example, if K1 selects G and K2 selects Major, then use SELECT to switch P1–P6, the chords and auto-melody will transpose together.
 
-Press SEQ to switch to LOOP. Hold SCL to view eight chords, press the corresponding white keys to select a chord, and play in a motif while leaving space for the machine to respond. On the Tracks page in HOME, you can see the attack positions for Kick, Snare-type, Hi-hat type, Bass, Chords, and Lead; K1–K4 on this page independently adjust the volume of the four tracks. Turn SELECT to choose Lead, Bass, Chord, or Drum tracks, then turn PRESETS to change timbres or drum kits. Turn to the leftmost AUTO to restore the style default for that track. Each style remembers its own four-track instrumentation; pressing SAVE while stopped saves them all together. The Drum track provides 9 Felucca kits and 32 SLOOP synthetic kits.
+Press SEQ to switch to LOOP. Hold SCL to view eight chords, press the corresponding white keys to select a chord, and play in a motif while leaving space for the machine to respond. On the Tracks page in HOME, you can see the attack positions for Kick, Snare-type, Hi-hat type, Bass, Chords, and Lead; K1–K4 on this page independently adjust the volume of the four tracks. Turn SELECT to choose Lead, Bass, Chord, or Drum tracks, then turn PRESETS to change timbres or drum kits. Turn to the leftmost AUTO to restore the style default for that track. Each style remembers its own four-track instrumentation; pressing SAVE while stopped saves them all together. The Drum track offers BREAK 8, 9 Felucca kits and 32 SLOOP synthetic kits.
 
 ## USB MIDI, installation and building
 
 Performance can be completely decoupled from a computer. USB MIDI Channel 16 F3–G5 corresponds to the panel keys; a CC66 value of 64 or higher is equivalent to one REC press. MIDI Start and Stop control playback, and the tempo is determined by the device's K1.
 
-Download the [v1.4.0 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_742`. Follow the migration instructions for the firmware currently on the device.
+Download the [v1.5.0 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.5.0) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_743`. Follow the migration instructions for the firmware currently on the device.
 
 The hardware base uses Felucca and its BSP; the original license and copyright notices are preserved in this directory. The Melody engine was moved from AutoJam; see the Apache-2.0 license and file headers under `firmware/autojam`.
 
@@ -93,3 +93,13 @@ Select Pop and turn K2 (Variation) to 100 on the performance page. Press REC, pl
 ## 742 · Moon Jam circle of fifths
 
 From PHRASE, press HOME four times. The outer ring follows the transposed chord root; the star travels when it changes. Pink dots follow played keys and dispatched lead notes, including simultaneous replies. The line remembers the six most recent distinct successive melody pitches modulo the octave. The footer follows up to four progression slots at a time. In LOOP it shows the current chord and any queued change. REC works without leaving the wheel.
+
+## 743 · Electronic styles
+
+Turn ALGORITHM past BLUES to find ACID HOUSE, ELECTRO and JUNGLE. Use K1 on the performance page for tempo and SELECT for each style’s six progressions. Try Acid and Electro at 128 BPM for comparison, then Jungle at 172 BPM. During playback, style changes take effect at the next bar.
+
+- **Acid House.** Set Bass to AUTO to hear per-step accents and slides. Consecutive tied notes glide, and accents deepen the filter envelope. Set K2 to 100 on the performance page, press REC, play a phrase and press REC again. Listen for fifths or octaves on lead reply accents.
+- **Electro.** Listen for the gaps between the kick, clap and short bass answers. Chordal lead replies double the melody at the octave.
+- **Jungle.** The default BREAK 8 kit plays eight slices of an original drum loop. The opening bar keeps the loop in order, then later bars swap the tail and retrigger a slice. Audition the slices on the rightmost eight white keys in DRUMS. Select a conventional drum kit to hear the broken kick, snare and hat pattern instead.
+
+The original fourteen styles retain their track choices when loading a 742 save. Stop playback and press SAVE to store new choices.
