@@ -37,9 +37,12 @@ static const arrangement band_styles[] = {
     {{{9,2},{0,AJ_SINE_PAD},{9,2}},DK_COUNT+30,37,51,0}, // Miyako
     {{{9,2},{12,2},{0,8}},0,37,42,0},   // Americana
     {{{5,AJ_HARMONICA},{0,AJ_MONO_BASS},{7,AJ_DIRTY_B3}},DK_COUNT+31,38,51,33}, // Blues
+    {{{2,AJ_SOFT_KEYS},{0,131},{6,AJ_POWER_STAB}},DK_COUNT+1,39,46,0}, // Acid House
+    {{{2,1},{0,AJ_808_BOOM},{0,AJ_SYN_BRASS}},DK_COUNT+14,39,42,0}, // Electro
+    {{{2,AJ_SOFT_KEYS},{0,133},{0,AJ_ATMOS_PAD}},DK_SLICE,38,42,0}, // Jungle
 };
 static const uint8_t kit_codes[]={0,4,5,6,7,8,9,10,11};
-#define KIT_CHOICES (9 + (int)DS_NKITS)
+#define KIT_CHOICES (10 + (int)DS_NKITS)
 static int kit_code(int index){ return index <= 9 ? kit_codes[index-1] : DK_COUNT + index-10; }
 static const uint8_t pad_note[]={36,38,42,46,39,37,45,49,51,56,64,75,41,48,44,54};
 static const char *const pad_name[]={"KICK","SNARE","CL HAT","OP HAT","CLAP","RIM","TOM","CRASH","RIDE","BELL","CONGA","CLAVE","LO TOM","HI TOM","PEDAL","SHAKER"};

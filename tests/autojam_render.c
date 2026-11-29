@@ -29,7 +29,7 @@ static void snapshot(const char *dir,int index){
 int main(int argc,char **argv){
     if(argc<4)return 2;
     int style=atoi(argv[1]),solo=atoi(argv[2]);
-    if(style<0 || style>=14 || solo < -1 || solo>3)return 2;
+    if(style<0 || style>=(int)NELEM(band_styles) || solo < -1 || solo>3)return 2;
     host_tracks_init();panel_init();jam_boot();knobs.style=style;config_apply();apply_band();
     FILE *w=fopen(argv[3],"wb");if(!w)return 2;
     unsigned frames=FS*(getenv("MOTIF")?10:6)/CTL*CTL;wav_hdr(w,frames);

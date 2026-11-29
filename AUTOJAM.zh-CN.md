@@ -39,7 +39,7 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 | PLAY / REC | 开始或停止 / 开始或结束动机。停止时按 REC 会同时开播。 |
 | MASTER | 整机音量 |
 | K1 / K2 / K3 / K4（乐句、舞台页） | 速度、动机音高发展程度、旋律疏密、主奏音量 |
-| ALGORITHM / PRESETS | 选 14 种曲风 / 选 AUTO 或浏览各引擎的具名预置 |
+| ALGORITHM / PRESETS | 选 17 种曲风 / 选 AUTO 或浏览各引擎的具名预置 |
 | SELECT / ARP | 选 P1–P6 / 切换进行 |
 | SEQ | AUTO 自动走和弦；LOOP 先选和弦，弹一句后放手让它发展 |
 | SCL + 左侧八个白键 | 查看和选择八个和弦，播放中在小节线换和弦 |
@@ -56,7 +56,7 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 
 在 DRUM PADS，白键灯显示被触发的鼓件。按 EDIT 进入步进编辑后，中亮的白键表示已经编入的步，当前播放步或正在按下的键全亮。
 
-按 HOME 到 DRUM PADS，用白键打鼓。K1 选自动鼓组或手选 9 套 Felucca 鼓和 32 套 SLOOP 鼓，包括 808、909、BOOMBAP、JUNGLE、LATIN、CHIP、JAZZ；K2 选要编辑的打击音；K3 选 A–D 四个节奏；K4 调衰减，按住 ENV 转 K4 调音高。模型鼓会把部分打击音映射到同一件鼓上。
+按 HOME 到 DRUM PADS，用白键打鼓。K1 选自动鼓组或手选 BREAK 8 切片鼓组、9 套 Felucca 鼓和 32 套 SLOOP 鼓，包括 808、909、BOOMBAP、JUNGLE、LATIN、CHIP、JAZZ；K2 选要编辑的打击音；K3 选 A–D 四个节奏；K4 调衰减，按住 ENV 转 K4 调音高。模型鼓会把部分打击音映射到同一件鼓上。
 
 按 EDIT 进入 STEP EDIT。选 KICK 后，按从左数第 1、5、9、13 个白键，得到每拍一下的大鼓；K2 转到 SNARE，按第 5、13 键。再按同一个格可以取消。图案叠在当前曲风的鼓上，播放中切换图案会等到小节线。停播按 SAVE，把四组图案、动机及混音存入槽 D。
 
@@ -70,13 +70,13 @@ M-VAVE FM-1 独立即兴固件。开机按 PLAY 让乐队起奏，按 REC 后弹
 
 ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-bit、Synthwave、R&B、Rock、Pop、中式五声、日式都节、Americana、Blues。GLO 的 K1 可选十二个主音或跟随风格，K2 可选风格默认、自然大/小调、和声小调、大小五声、Dorian、Mixolydian、Lydian、都节或 Blues。比如 K1 选 G、K2 选大调，再用 SELECT 切换 P1–P6，此时和弦和自动旋律一起移调。
 
-按 SEQ 切到 LOOP。按住 SCL 看八个和弦，按对应白键选和弦，弹入动机后留出空间让机器接。HOME 的轨道页依次画大鼓、军鼓类、镲类、贝斯、和声和主奏的起音位置；该页 K1–K4 独立调四轨音量。转 SELECT 选主奏、贝斯、和声或鼓轨，再转 PRESETS 换音色或鼓组。转到最左的 AUTO 恢复该轨的风格默认值。每种风格记住自己的四轨配器，停播按 SAVE 会一起保存。鼓轨提供 9 套 Felucca 鼓和 32 套 SLOOP 合成鼓。
+按 SEQ 切到 LOOP。按住 SCL 看八个和弦，按对应白键选和弦，弹入动机后留出空间让机器接。HOME 的轨道页依次画大鼓、军鼓类、镲类、贝斯、和声和主奏的起音位置；该页 K1–K4 独立调四轨音量。转 SELECT 选主奏、贝斯、和声或鼓轨，再转 PRESETS 换音色或鼓组。转到最左的 AUTO 恢复该轨的风格默认值。每种风格记住自己的四轨配器，停播按 SAVE 会一起保存。鼓轨提供 BREAK 8、9 套 Felucca 鼓和 32 套 SLOOP 合成鼓。
 
 ## 有线使用与构建
 
 演奏可完全脱离电脑。USB MIDI 通道 16 的 F3–G5 对应面板琴键；CC66 值达到 64 相当于按一次 REC。MIDI Start、Stop 控制播放，节奏由本机 K1 决定。
 
-[下载 v1.4.0 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) · [构建依赖及 USB 安装说明](BUILDING.zh-CN.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，识别码为 `FM-1_742`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
+[下载 v1.5.0 固件](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.5.0) · [构建依赖及 USB 安装说明](BUILDING.zh-CN.md)。使用完整子模块和对应的杰理工具链。默认单核构建，生成文件为 `build/AutoJam-FM1.fwsc`，识别码为 `FM-1_743`。Linux x86-64 上设置 JIELI_TOOLCHAIN 和 AC79_SDK 后运行 `./build.sh`。不同初始固件有各自迁移路径，请按原固件的退出说明操作。
 
 硬件底座采用 Felucca 与其 BSP，原许可证和版权声明保留在本目录。旋律引擎移自 AutoJam，见 firmware/autojam 下的 Apache-2.0 许可证和文件头。
 
@@ -93,3 +93,13 @@ ALGORITHM 可循环选择 Lo-fi、Swing、Ambient、Bluegrass、Bossa Nova、8-b
 ## 742 · 月兔五度圈
 
 从 PHRASE 连按四次 HOME。金色外圈显示移调后的当前和弦根音，换根音时星星飞到新位置。粉点显示实弹的琴键和主奏实际触发的音，和弦应答时多个点一起亮，松键或音符结束时熄灭。连线保留最近六次不同音级的行进轨迹。下方每次显示最多四个进行位置，长进行自动翻页。LOOP 显示当前及已排队的和弦。可以留在五度圈上按 REC 录句。
+
+## 743 · 电子乐
+
+转 ALGORITHM，经过 BLUES 后依次是 ACID HOUSE、ELECTRO、JUNGLE。演奏页的 K1 控制速度，SELECT 选择各风格的 P1–P6。试试 Acid 和 Electro 同用 128 BPM，再把 Jungle 调到 172 BPM。播放中切换风格会在下一小节生效。
+
+- **Acid House**。Bass 轨选 AUTO，听每一步的重音与滑音。相邻滑音连成一句，重音会加深滤波包络。在演奏页把 K2 调到 100，按 REC 弹一句再按 REC，听主奏在应答重音上叠五度或八度。
+- **Electro**。听底鼓的空拍、拍手和短低音轮流发声。主奏的复音应答使用八度。
+- **Jungle**。鼓轨的 AUTO 使用 BREAK 8，把原创鼓循环切成八片。前段保留原句，后续小节调换尾部并加入重触发。在 DRUMS 页用右侧八个白键试听切片。鼓轨换成普通鼓组会改用相应的底鼓、军鼓和镲来演奏碎拍。
+
+原有十四种风格的轨道配器可从 742 存档读入。停播按 SAVE 才会保存新的选择。

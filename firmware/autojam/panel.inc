@@ -31,7 +31,7 @@ static uint8_t choices[NELEM(band_styles)][4], selected_track;
 static band_sound track_patch[3];
 static void apply_mix(void){
     // Balance the plucked/string patches against the sustained bass presets.
-    static const uint8_t lead_trim[]={0,2,6,16,14,0,0,0,0,0,12,21,6,0};
+    static const uint8_t lead_trim[]={0,2,6,16,14,0,0,0,0,0,12,21,6,0,0,0,0};
     int style=aj_current_style();
     trk[LEAD].p[P_LEVEL]=knobs.level?clamp(knobs.level+(choices[style][LEAD]?0:lead_trim[style]),1,127):0;
     trk[BASS].p[P_LEVEL]=rhythm.bass;
@@ -53,7 +53,7 @@ static void set_track(int t){
     if(t==CHORD || t==LEAD)trk[t].p[P_VOICE]=V_POLY;
     if(!choices[applied_style][t] && t==CHORD && (applied_style==1 || applied_style==3))
         trk[t].p[P_REL]=clamp(trk[t].p[P_REL],0,25);
-    if(t==BASS && track_patch[t].engine==12 && !choices[applied_style][BASS]){
+    if(t==BASS && applied_style<14 && track_patch[t].engine==12 && !choices[applied_style][BASS]){
         // Preserve the order of the original fourteen FM bass modulation depths.
         static const int8_t depth[]={4,-5,-9,-4,-2,4,12,7,14,-1,-4,-11,-2,1};
         trk[t].p[P_E2]=depth[applied_style];
@@ -117,6 +117,24 @@ static void hit(int lane,int track,aj_hit h,uint32_t now) {
     timeline[track==BASS?3:track==CHORD?4:5]|=1u<<step;
     if(!lane) lead_note=h.note;
 }
+// Only the dedicated 303 patch interprets ties. User bass patches keep their own articulation.
+static void hit_bass(const aj_beat *beat,uint32_t now){
+    if(applied_style!=14 || track_patch[BASS].patch!=131 || !beat->bass.velocity){
+        hit(1,BASS,beat->bass,now);return;
+    }
+    track_t *t=&trk[BASS];
+    t->p[P_VOICE]=V_LEGATO;
+    t->p[P_GLIDE]=beat->slide?22:0;
+    t->p[P_ED_FLT]=beat->bass.velocity>=100?60:35;
+    if(beat->slide && gates[1].end && gates[1].pitch!=beat->bass.note){
+        uint8_t old=gates[1].pitch;
+        sound(BASS,beat->bass.note,beat->bass.velocity);
+        sound(BASS,old,0);
+        gates[1].pitch=beat->bass.note;
+        gates[1].end=now+duration(step,cell_ms)*beat->bass.gate/4;
+        timeline[3]|=1u<<step;
+    }else hit(1,BASS,beat->bass,now);
+}
 static void trace(int row,int pitch,int pos,int len,int tag) {
     if(pos>=32 || count[row]>=NELEM(bars[row])) return;
     int i=count[row]++;
@@ -159,7 +177,8 @@ static void key_event(int k,int on,uint32_t now,uint32_t buttons) {
             slot=rhythm.pad;
         }
         int lane=slot==0?0:(slot==1 || slot==4 || slot==5)?1:2;
-        play_drum(pad_note[slot],116,lane,now);
+        play_drum(trk[KIT].p[P_E0]==DK_SLICE && slot>=8 ? 96+slot-8 : pad_note[slot],116,lane,now);
+        pad_time[slot]=now;
         if(playing && !drum_page_edit)aj_drum(lane,grid_step(now)%16);
         return;
     }
@@ -210,15 +229,22 @@ static void advance(uint32_t now){
     clock_remainder=ticks%denominator;
     const arrangement *a=&band_styles[applied_style];
     aj_beat beat; aj_step(step,&beat);
-    uint8_t velocities[82]={0};
+    uint8_t velocities[104]={0};
     uint8_t pitches[]={36,a->backbeat,a->cymbal};
-    for(int i=0;i<3;i++)velocities[pitches[i]]=beat.drums[i].velocity;
-    for(int i=0;i<16;i++)if(rhythm.pattern[rhythm.bank][i]>>step&1)velocities[pad_note[i]]=112;
-    for(int n=35;n<=81;n++)if(velocities[n]){
+    if(trk[KIT].p[P_E0]!=DK_SLICE || applied_style!=16)
+        for(int i=0;i<3;i++)velocities[pitches[i]]=beat.drums[i].velocity;
+    for(int i=0;i<16;i++)if(rhythm.pattern[rhythm.bank][i]>>step&1)velocities[trk[KIT].p[P_E0]==DK_SLICE && i>=8 ? 96+i-8 : pad_note[i]]=112;
+    for(int n=35;n<104;n++)if(velocities[n]){
         int lane=n==36?0:(n==38 || n==39 || n==37 || n==45 || n==48)?1:2;
         play_drum(n,velocities[n],lane,now);
     }
-    hit(1,BASS,beat.bass,now);
+    if(beat.slice && trk[KIT].p[P_E0]==DK_SLICE){
+        int slice=beat.slice-1;
+        int pad=(slice==0 || slice==4)?0:(slice==2 || slice==6)?1:2;
+        play_drum(96+slice,108,pad,now);
+        pad_time[pad]=now;
+    }
+    hit_bass(&beat,now);
     for(int i=0;i<3;i++)hit(i+2,CHORD,beat.harmony[i],now);
     rand_state=rand_state*1664525u+1013904223u;
     if(!recording && !waiting && beat.lead.velocity &&
@@ -237,6 +263,7 @@ static void advance(uint32_t now){
 struct jam_session {uint32_t magic; typeof(knobs) controls; uint8_t count,notes[8][4];};
 struct band_session {struct jam_session motif;typeof(rhythm) rhythm_data;};
 struct track_session {struct band_session band;typeof(choices) sounds;};
+enum { ORIGINAL_STYLES=14, OLD_TRACK_SESSION=sizeof(struct band_session)+ORIGINAL_STYLES*4 };
 static uint32_t confirm_until;
 static void save_session(void){
     if(playing){tell("STOP BEFORE SAVE");return;}
@@ -245,7 +272,7 @@ static void save_session(void){
     struct band_session *saved=&session.band;
     struct jam_session data={0};
     int old=st_load(OBJ_PROJECT0+3,&session,sizeof session); data=saved->motif;
-    if(project_used(3) && ((old!=(int)sizeof data && old!=(int)sizeof *saved && old!=(int)sizeof session) || data.magic!=0x314d4a41) &&
+    if(project_used(3) && ((old!=(int)sizeof data && old!=(int)sizeof *saved && old!=OLD_TRACK_SESSION && old!=(int)sizeof session) || data.magic!=0x314d4a41) &&
        (int32_t)(confirm_until-fm1_ms)<=0){confirm_until=fm1_ms+2500;tell("REPLACE SLOT D? SAVE AGAIN");return;}
     data.magic=0x314d4a41;data.controls=knobs;data.count=aj_export(data.notes);
     saved->motif=data;saved->rhythm_data=rhythm;memcpy(session.sounds,choices,sizeof choices);
@@ -259,16 +286,17 @@ static void jam_boot(void){
     struct band_session *saved=&session.band;
     int size=flash_ok?st_load(OBJ_PROJECT0+3,&session,sizeof session):-1;
     struct jam_session data=saved->motif;
-    if((size==sizeof data || size==sizeof *saved || size==sizeof session) && data.magic==0x314d4a41 &&
+    if((size==sizeof data || size==sizeof *saved || size==OLD_TRACK_SESSION || size==sizeof session) && data.magic==0x314d4a41 &&
        data.controls.tempo>=40 && data.controls.tempo<=220 && data.controls.tone>=0 && data.controls.tone<=sound_count() &&
-       data.controls.style>=0 && data.controls.style<14 && aj_import(data.notes,data.count)){
+       data.controls.style>=0 && (unsigned)data.controls.style<NELEM(band_styles) && aj_import(data.notes,data.count)){
         knobs=data.controls;
         knobs.progression=clamp(knobs.progression,0,aj_progression_count()-1);
-        if((size==sizeof *saved || size==sizeof session) && saved->rhythm_data.bank<4 && saved->rhythm_data.pad<16 && saved->rhythm_data.kit<=9)
+        if((size==sizeof *saved || size==OLD_TRACK_SESSION || size==sizeof session) && saved->rhythm_data.bank<4 && saved->rhythm_data.pad<16 && saved->rhythm_data.kit<=9)
             rhythm=saved->rhythm_data;
         if(size==sizeof data){static const uint8_t old_tones[]={1,13,19,24,29,43};knobs.tone=old_tones[clamp(knobs.tone,0,5)];}
-        if(size==sizeof session){
-            for(int s=0;s<14;s++)for(int t=0;t<4;t++){
+        if(size==sizeof session || size==OLD_TRACK_SESSION){
+            int styles=size==OLD_TRACK_SESSION?ORIGINAL_STYLES:NELEM(band_styles);
+            for(int s=0;s<styles;s++)for(int t=0;t<4;t++){
                 unsigned v=session.sounds[s][t];
                 if(v<=(unsigned)(t==KIT?KIT_CHOICES:sound_count()))choices[s][t]=v;
             }
@@ -313,7 +341,7 @@ static void jam_poll(void) {
     if(button(pressed,B_OCTUP))knobs.oct=clamp(knobs.oct+1,-2,2);
     if(button(pressed,B_OCTDN))knobs.oct=clamp(knobs.oct-1,-2,2);
     int s=panel_enc(EN_ALGO);
-    if(s){knobs.style=(knobs.style+s%14+14)%14;config_apply();
+    if(s){int n=NELEM(band_styles);knobs.style=(knobs.style+s%n+n)%n;config_apply();
         if(!playing)apply_band();tell(aj_style(knobs.style));}
     int track_view=stage==VIEW_TRACKS && !config_page;
     s=panel_enc(EN_SELECT);
@@ -403,6 +431,10 @@ static void jam_timing_report(const uint8_t *args,unsigned n){
     if(n && !playing && args[0]<NELEM(band_styles)){
         knobs.style=args[0];
         if(n>1 && args[1]<aj_progression_count())knobs.progression=args[1];
+        if(n==4){
+            int bpm=args[2]+128*args[3];
+            if(bpm>=40 && bpm<=220){knobs.tempo=bpm;cell_ms=(15000+bpm/2)/bpm;}
+        }
         config_apply();apply_band();
     }
     ed_b(applied_style);ed_b(playing);ed_b(knobs.tempo);ed_b(knobs.tempo>>7);
@@ -459,6 +491,23 @@ static void jam_lights(uint32_t now,uint32_t keys,uint32_t buttons){
 // Copy a pre-drawn four-colour poster into the current half-frame. Only the
 // character on the right bounces; the lettering stays still while playing.
 static void draw_poster(int style,uint32_t now){
+    if(style>=14){
+        const uint16_t *ink=theme_color[style];
+        cv_rect(0,18,240,52,ink[0]);
+        cv_text(6,26,&AF_L,aj_style(style),ink[2]);
+        int pulse=playing && now-beat_start<100?3:0;
+        if(style==14){ // Acid: a resonant squiggle across a miniature step grid.
+            for(int i=0;i<8;i++){int y=40+(i%3-1)*(7+pulse);
+                cv_line_t(158+i*9,y,167+i*9,40+((i+1)%3-1)*(7+pulse),ink[1],3);}
+        }else if(style==15){ // Electro: an 808 robot with blinking meter eyes.
+            cv_rect(175,25,49,35,ink[1]);cv_rect(180,32,12,5+pulse,ink[0]);
+            cv_rect(205,32,12,5+pulse,ink[0]);cv_rect(188,50,18,3,ink[0]);
+        }else{ // Jungle: eight slices, with the playing head moving across them.
+            for(int i=0;i<8;i++){int h=10+((i*7)%21);
+                cv_rect(158+i*10,58-h,7,h,playing && step/2==i?ink[2]:ink[1]);}
+        }
+        return;
+    }
     const uint8_t *src=theme_poster[style];
     uint16_t ink[4];
     for(int n=0;n<4;n++)ink[n]=swap16(theme_color[style][n]);

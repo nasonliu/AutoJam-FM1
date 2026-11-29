@@ -19,7 +19,8 @@ constexpr ReplyStyle replies[jamStyleCount]={
   {0x0440,0x0101,7,1}, // Chinese: sparse open answers
   {0x0040,0x0101,5,1}, // Miyako: space between plucked pairs
   {0x0440,0x1011,7,1}, // Americana: alternating double stops
-  {0x4040,0x1011,7,1}  // Blues: shuffle and double stops
+  {0x4040,0x1011,7,1}, // Blues: shuffle and double stops
+  {0x0404,0x0101,5,1}, {0x4040,0x1041,7,1}, {0x0440,0x0101,5,2}
 };
 uint16_t replyTones(const JamChord& chord){
   uint16_t mask=1;
@@ -201,7 +202,8 @@ void Jam::voiceReply(int step,JamBeat& beat) const {
   int voices=0;uint16_t used=1u<<(top%12);
   for(int d=3;d<=12 && voices<rule.voices;++d){
     if(d!=3 && d!=4 && d!=5 && d!=7 && d!=8 && d!=9 && d!=12) continue;
-    if((status_.style==ChipTune && d!=12) ||
+    if(((status_.style==ChipTune || status_.style==Electro) && d!=12) ||
+       (status_.style==AcidHouse && d!=7 && d!=12) ||
        ((status_.style==Rock || status_.style==Miyako || status_.style==ChinesePent) && d<5)) continue;
     int n=top-d;
     if(!fitsReply(tones,chord.root,n) || (d<12 && (used&(1u<<(n%12))))) continue;
