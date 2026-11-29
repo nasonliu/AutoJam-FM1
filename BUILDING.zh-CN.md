@@ -20,7 +20,7 @@
 git clone --recurse-submodules https://github.com/nasonliu/AutoJam-FM1.git
 ```
 
-在没有使用该命令进行的克隆中，请运行一次 `git submodule update --init`。GitHub 的 "Download ZIP" 以及其为 release 添加的源码压缩包会使 `firmware/engines/` 和 `firmware/bsp/` 保持为空；每个 release 还包含一个 `AutoJam-FM1_738-source.tar.gz`，其中包含了包含子模块文件的完整源码。当这些目录缺失时，构建会因 "firmware/engines is empty" 或 "firmware/bsp is empty" 而停止。
+在没有使用该命令进行的克隆中，请运行一次 `git submodule update --init`。GitHub 的 "Download ZIP" 以及其为 release 添加的源码压缩包会使 `firmware/engines/` 和 `firmware/bsp/` 保持为空；每个 release 还包含一个 `AutoJam-FM1_742-source.tar.gz`，其中包含了包含子模块文件的完整源码。当这些目录缺失时，构建会因 "firmware/engines is empty" 或 "firmware/bsp is empty" 而停止。
 
 ## 构建环境（macOS）
 
@@ -53,7 +53,7 @@ git clone --recurse-submodules https://github.com/nasonliu/AutoJam-FM1.git
 `JIELI_TOOLCHAIN` 和 `AC79_SDK` 会覆盖默认路径
 (`~/.jieli/toolchain`, `~/fw-AC79_AIoT_SDK`)。
 
-对于 AutoJam v1.3.1，请使用上述简单的 `./build.sh` 命令。它会生成设备标识 `FM-1_738`。固定的 BSP 和引擎可以原封不动地检出。AutoJam 在 `firmware/hal/fm1_input.h` 中的 MPL-2.0 输入驱动叠加层（overlay）会将 LED 包络与传输时钟同步。
+对于 AutoJam v1.4.0，请使用上述简单的 `./build.sh` 命令。它会生成设备标识 `FM-1_742`。固定的 BSP 和引擎可以原封不动地检出。AutoJam 在 `firmware/hal/fm1_input.h` 中的 MPL-2.0 输入驱动叠加层（overlay）会将 LED 包络与传输时钟同步。
 
 编译选项（环境，`0` 或 `1`；默认值位于 `firmware/src/felucca.c`、`core.h` 和 `icons.c`）：
 
@@ -105,12 +105,12 @@ tests/run_tests.sh
 
 ## Install
 
-从 [AutoJam v1.3.1 release](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) 下载 **AutoJam-FM1_738.fwsc**。在已运行 AutoJam 且其 USB updater 处于活动状态的设备上，停止播放并保存会话，通过 USB 连接，然后在源码目录中运行以下命令。为安装程序提供下载文件的路径。重启后，最后一个命令应报告 `FM-1_738 [running]`。
+从 [AutoJam v1.4.0 release](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) 下载 **AutoJam-FM1_742.fwsc**。在已运行 AutoJam 且其 USB updater 处于活动状态的设备上，停止播放并保存会话，通过 USB 连接，然后在源码目录中运行以下命令。为安装程序提供下载文件的路径。重启后，最后一个命令应报告 `FM-1_742 [running]`。
 
 ```sh
 python3 -m pip install mido python-rtmidi
 python3 tools/fm1_install.py --info
-python3 tools/fm1_install.py /path/to/AutoJam-FM1_738.fwsc
+python3 tools/fm1_install.py /path/to/AutoJam-FM1_742.fwsc
 python3 tools/fm1_install.py --info
 ```
 

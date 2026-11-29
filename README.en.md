@@ -4,7 +4,17 @@
 
 Turn the M-VAVE FM-1 into a small band that can play call-and-response with you. Press **PLAY** to get lead, bass, harmony, and drums. Press **REC**, play a few notes, and press it again; the band will remember your pauses and durations, responding on the subsequent chords. The entire generation and synthesis process runs locally within the device.
 
-**[Download v1.3.1 Firmware (FM-1_738)](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) · [Player guide](AUTOJAM.en.md) · [Building & USB Installation](BUILDING.md#install)**
+**[Download v1.4.0 Firmware (FM-1_742)](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) · [Player guide](AUTOJAM.en.md) · [Building & USB Installation](BUILDING.md#install)**
+
+## Moon Jam · circle of fifths
+
+![Animated Moon Jam screen showing the chord-root star and the pink notes of a lead reply](docs/media/FM1-742-moon.gif)
+
+1. **Open the wheel.** From **PHRASE**, press **HOME** four times, then press **PLAY**. The rabbit bobs to the beat. The boxes at the bottom show your place in the chord progression.
+2. **Follow the harmony.** The gold ring marks the current chord root. When the root changes, the star hops to its new position. Neighbouring positions on the wheel are a fifth apart. Longer progressions appear four slots at a time.
+3. **Watch the band answer.** Press **REC** on the wheel, play a short phrase, then press **REC** again. Pink dots light up for the keys you play and the notes the lead sounds. A line traces the last six pitch classes. To see a chordal reply, try **Pop** with **K2 (Variation)** at **100** on the performance page. When the lead sounds two or three notes together, their dots light up together.
+
+[Listen to the 742 hardware recording](https://github.com/nasonliu/AutoJam-FM1/releases/download/v1.4.0/FM1-742-moon-live.m4a) · [Full player guide](AUTOJAM.en.md)
 
 ## Listening to 738
 
@@ -36,7 +46,7 @@ The demo begins with the same simulated keyboard input: the first note is slight
 
 ### Performance and Drum Machine
 
-FM-1_737 supports 125 melodic presets and 41 drum kits. Turn **ALGORITHM** to select from 14 arrangements. Swing uses swung eighths and ride cymbal; Bluegrass uses short off-beat harmonies; 8-bit uses chiptune timbres; Synthwave uses synth bass. On the track page, turn **SELECT** to choose a track, then use **PRESETS** to modify the arrangement for the current style; **AUTO** restores the default for that track. **HOME** cycles through Phrases, Stages, Six-line Tracks, and Drum Machine. The movements of the Stage keyboardist, bassist, harmony keyboardist, and drummer are driven by actual note triggers.
+FM-1_737 supports 125 melodic presets and 41 drum kits. Turn **ALGORITHM** to select from 14 arrangements. Swing uses swung eighths and ride cymbal; Bluegrass uses short off-beat harmonies; 8-bit uses chiptune timbres; Synthwave uses synth bass. On the track page, turn **SELECT** to choose a track, then use **PRESETS** to modify the arrangement for the current style; **AUTO** restores the default for that track. **HOME** cycles through Phrases, Stages, Six-line Tracks, Drum Machine, and Moon Jam. The movements of the Stage keyboardist, bassist, harmony keyboardist, and drummer are driven by actual note triggers.
 
 ![Seven interfaces and enlarged knob prompts for drum machine tuning](docs/media/FM1-736-panels.png)
 
@@ -46,6 +56,6 @@ The drum machine supports 41 kits, 16 white-key percussion positions, and four s
 
 This project ports the motif engine from the small guitar [AutoJam](https://github.com/nasonliu/AutoJam) onto the FM-1 audio and hardware base of [Felucca](https://github.com/hugelton/Felucca). The interaction for drum machine white-key percussion and performance feedback is referenced from [sloop-fm1](https://github.com/isod89/sloop-fm1). For attributions and licenses, see [CREDITS](CREDITS.md), [LICENSING](LICENSING.md), and the [Motif Engine License](firmware/autojam/LICENSE).
 
-Recursively clone to obtain fixed versions of the BSP and sound sources. Build dependencies can be found in [BUILDING](BUILDING.md). After configuring the SDK and toolchain according to the documentation, run `./build.sh` to output `build/AutoJam-FM1.fwsc` (Device ID FM-1_738).
+Recursively clone to obtain fixed versions of the BSP and sound sources. Build dependencies can be found in [BUILDING](BUILDING.md). After configuring the SDK and toolchain according to the documentation, run `./build.sh` to output `build/AutoJam-FM1.fwsc` (Device ID FM-1_742).
 
-Recorded all 14 styles on a single FM-1 at 110 BPM, with at least 16 measures per style. Total of 3,612 steps, with a maximum scheduling latency of 2 ms. Audio buffer timeout and USB packet loss were both 0, with 31 cumulative instances of early voice release. [Per-style live data](docs/FM1-738-timing.csv)
+For the 738 timing test, we recorded all 14 styles on a single FM-1 at 110 BPM, with at least 16 measures per style. Total of 3,612 steps, with a maximum scheduling latency of 2 ms. Audio buffer timeout and USB packet loss were both 0, with 31 cumulative instances of early voice release. [Per-style live data](docs/FM1-738-timing.csv)

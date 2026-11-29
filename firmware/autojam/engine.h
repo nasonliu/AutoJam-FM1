@@ -5,7 +5,8 @@
 extern "C" {
 #endif
 typedef struct { uint8_t note, velocity, gate; } aj_hit;
-typedef struct { aj_hit drums[3], bass, harmony[3], lead; } aj_beat;
+typedef struct { aj_hit drums[3], bass, harmony[3], lead, leadChord[2]; } aj_beat;
+int aj_circle(char labels[4][20],int *slot,int *root);
 unsigned aj_export(uint8_t out[8][4]);
 int aj_import(const uint8_t in[8][4],unsigned count);
 void aj_init(void);

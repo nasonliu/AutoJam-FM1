@@ -46,7 +46,7 @@ The bottom four cells indicate the functions and current values of K1–K4 accor
 | FX + White Keys | From left to right: 16 percussion positions including Kick, Snare, Closed Hi-hat, Open Hi-hat, Clap, Rimshot, etc.; hand-played rhythms can participate in melody development |
 | GLO | Key page. K1 selects Tonic, K2 selects Scale, K3 toggles white keys to follow scale |
 | OCT− / OCT+ | Lower or raise keyboard octaves |
-| HOME / EDIT | Cycle through Phrase, Stage, Tracks, Drum Machine / In Drum Machine, switch between Percussion and Step Edit; in other pages, returns to Phrase |
+| HOME / EDIT | Cycle through Phrase, Stage, Tracks, Drum Machine and Moon Jam / In Drum Machine, switch between Percussion and Step Edit; in other pages, returns to Phrase |
 | ENV / LFO | Step-adjust Lead release time / Vibrato depth |
 | SAVE | After stopping, save the current motif and performance settings; automatically loads upon restart. Use project slot D; if an existing Felucca project is detected, it will prompt for a second confirmation press. |
 
@@ -76,8 +76,20 @@ Press SEQ to switch to LOOP. Hold SCL to view eight chords, press the correspond
 
 Performance can be completely decoupled from a computer. USB MIDI Channel 16 F3–G5 corresponds to the panel keys; a CC66 value of 64 or higher is equivalent to one REC press. MIDI Start and Stop control playback, and the tempo is determined by the device's K1.
 
-Download the [v1.3.1 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.3.1) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_738`. Follow the migration instructions for the firmware currently on the device.
+Download the [v1.4.0 firmware](https://github.com/nasonliu/AutoJam-FM1/releases/tag/v1.4.0) or follow the [installation and build guide](BUILDING.md). Set JIELI_TOOLCHAIN and AC79_SDK on Linux x86-64 and run `./build.sh` with both submodules present. The default single-core build produces `build/AutoJam-FM1.fwsc` with identity `FM-1_742`. Follow the migration instructions for the firmware currently on the device.
 
 The hardware base uses Felucca and its BSP; the original license and copyright notices are preserved in this directory. The Melody engine was moved from AutoJam; see the Apache-2.0 license and file headers under `firmware/autojam`.
 
 The firmware transmits the upper and lower halves of the screen asynchronously, with the accompaniment continuing to step during screen refreshes. The K1 speed simultaneously drives the accompaniment and the beat sync delay effect.
+
+[FM-1_739 motif variation and K2](docs/MOTIF-739.md)
+
+[FM-1_740 chordal replies and cadence rules](docs/MOTIF-740.md)
+
+## Lead-track chord replies in 741
+
+Select Pop and turn K2 (Variation) to 100 on the performance page. Press REC, play a phrase and press REC again. After the opening statement, the lead track plays selected accents and endings as two or three simultaneous notes with the same lead patch. Turn down bass, harmony and drums to hear the complete reply on its own. Changing PRESETS on the lead track changes the sound of the entire voicing. The BAND row stacks the pitches at their common onset, and all corresponding keys within the panel range light up.
+
+## 742 · Moon Jam circle of fifths
+
+From PHRASE, press HOME four times. The outer ring follows the transposed chord root; the star travels when it changes. Pink dots follow played keys and dispatched lead notes, including simultaneous replies. The line remembers the six most recent distinct successive melody pitches modulo the octave. The footer follows up to four progression slots at a time. In LOOP it shows the current chord and any queued change. REC works without leaving the wheel.
